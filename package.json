@@ -4,7 +4,7 @@
   "description": "Zero-sponsor U.S. grocery packaging truth, 21 CFR § 101.4 label audit, corporate buyout graph, store-matched swaps, and live FDA recall MCP server (stdio proxy to remote Streamable HTTP /mcp).",
   "type": "module",
   "bin": {
-    "clearcut-mcp": "./bin/clearcut-mcp.mjs"
+    "clearcut-mcp": "bin/clearcut-mcp.mjs"
   },
   "files": [
     "bin/",
