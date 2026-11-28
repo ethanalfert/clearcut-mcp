@@ -1,0 +1,41 @@
+{
+  "name": "clearcut-mcp",
+  "version": "2.3.0",
+  "description": "Zero-sponsor U.S. grocery truth, 21 CFR § 101.4 label audit, corporate buyout graph, store-matched clean swaps, and live FDA recall MCP server (stdio proxy to remote Streamable HTTP /mcp).",
+  "type": "module",
+  "bin": {
+    "clearcut-mcp": "./bin/clearcut-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "smithery.json",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "grocery",
+    "food-labels",
+    "fda-recalls",
+    "ingredients",
+    "21-cfr",
+    "clearcut",
+    "claude",
+    "cursor"
+  ],
+  "author": "clearcut.",
+  "license": "MIT",
+  "homepage": "https://callout-engine.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ethanalfert/clearcut-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ethanalfert/clearcut-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {}
+}
