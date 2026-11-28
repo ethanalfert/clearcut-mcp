@@ -13,7 +13,7 @@
 
 ## Option A — Remote Streamable HTTP (Recommended, Zero Install)
 
-- **Endpoint:** `https://callout-engine.pages.dev/mcp` *(replace with your custom domain once attached)*
+- **Endpoint:** `https://clearcut.info/mcp`
 - **Transport:** Streamable HTTP (`JSON-RPC 2.0`)
 - **Discovery:** `GET /mcp` · `GET /llms.txt` · `GET /.well-known/agent.json` · HTTP `Link: </mcp>; rel="mcp-server"` on `/` and `/item/*`
 
@@ -21,7 +21,7 @@
 {
   "mcpServers": {
     "clearcut": {
-      "url": "https://callout-engine.pages.dev/mcp"
+      "url": "https://clearcut.info/mcp"
     }
   }
 }
@@ -64,8 +64,8 @@ Every structured tool response includes a clickable `citation_markdown` receipt,
 
 Append `.md` or `.json` to any item URL—or send `Accept: text/markdown` / `Accept: application/json`:
 
-- `https://callout-engine.pages.dev/item/clif-kid-zbar--fdc_2190443.md`
-- `https://callout-engine.pages.dev/item/kraft-mayo-with-olive-oil--fdc_2675960.json`
+- `https://clearcut.info/item/clif-kid-zbar--fdc_2190443.md`
+- `https://clearcut.info/item/kraft-mayo-with-olive-oil--fdc_2675960.json`
 
 ## Partner API Keys & Higher Limits (`POST /api/agent/cart`)
 

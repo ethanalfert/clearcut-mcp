@@ -14,14 +14,14 @@
  *
  * Usage:
  *   npx -y clearcut-mcp
- *   npx -y clearcut-mcp --url https://clearcut.food/mcp
- *   CLEARCUT_MCP_URL=https://clearcut.food/mcp npx -y clearcut-mcp
+ *   npx -y clearcut-mcp --url https://clearcut.info/mcp
+ *   CLEARCUT_MCP_URL=https://clearcut.info/mcp npx -y clearcut-mcp
  */
 
 import readline from "node:readline";
 
 const VERSION = "2.3.0";
-const DEFAULT_ENDPOINT = "https://callout-engine.pages.dev/mcp";
+const DEFAULT_ENDPOINT = "https://clearcut.info/mcp";
 const MAX_REQUEST_BYTES = 16_384;
 const MAX_RESPONSE_BYTES = 1_048_576;
 const ALLOWED_METHODS = new Set([

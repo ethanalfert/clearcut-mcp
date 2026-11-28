@@ -5,18 +5,18 @@
   "description": "Zero-sponsor packaging truth oracle across 471,613 U.S. grocery, beverage, supplement, and pet-food products. Returns blunt 21 CFR § 101.4 Truth Verdicts (CLEARCUT | BOUGHT OUT | STRAIGHT UP | CAUGHT), Honest Labels, corporate M&A ownership, live FDA recalls, and store-matched clean swaps.",
   "transport": {
     "type": "streamable-http",
-    "url": "https://callout-engine.pages.dev/mcp"
+    "url": "https://clearcut.info/mcp"
   },
   "stdio": {
     "command": "npx",
     "args": ["-y", "clearcut-mcp"],
     "env": {
-      "CLEARCUT_MCP_URL": "https://callout-engine.pages.dev/mcp"
+      "CLEARCUT_MCP_URL": "https://clearcut.info/mcp"
     }
   },
-  "homepage": "https://callout-engine.pages.dev",
+  "homepage": "https://clearcut.info",
   "repository": "https://github.com/ethanalfert/clearcut-mcp",
-  "llmsTxt": "https://callout-engine.pages.dev/llms.txt",
+  "llmsTxt": "https://clearcut.info/llms.txt",
   "categories": ["shopping", "consumer-data", "fact-checking", "food", "research"],
   "authentication": {
     "required": false,
