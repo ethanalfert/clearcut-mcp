@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ethanalfert/clearcut-mcp",
+  "title": "clearcut. — U.S. Grocery Truth, Buyout & Recall Oracle",
+  "description": "U.S. grocery label truth, 21 CFR 101.4 audits, corporate buyouts, clean swaps & live FDA recalls",
+  "version": "2.4.1",
+  "websiteUrl": "https://clearcut.info",
+  "repository": {
+    "url": "https://github.com/ethanalfert/clearcut-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://clearcut.info/mcp"
+    }
+  ]
+}

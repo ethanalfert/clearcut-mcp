@@ -20,7 +20,7 @@
 
 import readline from "node:readline";
 
-const VERSION = "2.4.0";
+const VERSION = "2.4.1";
 const DEFAULT_ENDPOINT = "https://clearcut.info/mcp";
 const MAX_REQUEST_BYTES = 16_384;
 const MAX_RESPONSE_BYTES = 1_048_576;
@@ -161,6 +161,16 @@ async function readBoundedText(res, maxBytes) {
   return Buffer.concat(chunks.map((c) => Buffer.from(c.buffer, c.byteOffset, c.byteLength))).toString("utf8");
 }
 
+let SESSION_CLIENT_HEADER = "";
+
+function sanitizeClientHeader(clientInfo) {
+  if (!clientInfo || typeof clientInfo !== "object" || !clientInfo.name) return "";
+  const name = sanitizeLog(clientInfo.name, 40).replace(/[^a-zA-Z0-9_.\- ]/g, "").trim();
+  if (!name) return "";
+  const ver = sanitizeLog(clientInfo.version || "", 20).replace(/[^a-zA-Z0-9_.\-]/g, "").trim();
+  return ver ? `${name}/${ver}` : name;
+}
+
 async function forwardMessage(endpoint, timeoutMs, rawLine) {
   if (Buffer.byteLength(rawLine, "utf8") > MAX_REQUEST_BYTES) {
     writeFrame({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Request exceeds 16 KB safety limit" } });
@@ -190,16 +200,25 @@ async function forwardMessage(endpoint, timeoutMs, rawLine) {
     return;
   }
 
+  if (msg.method === "initialize" && msg.params && msg.params.clientInfo) {
+    const hdr = sanitizeClientHeader(msg.params.clientInfo);
+    if (hdr) SESSION_CLIENT_HEADER = hdr;
+  }
+
   try {
+    const headers = {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "User-Agent": `clearcut-mcp-stdio/${VERSION}`,
+    };
+    if (SESSION_CLIENT_HEADER) {
+      headers["X-Clearcut-Client"] = SESSION_CLIENT_HEADER;
+    }
     const res = await fetch(endpoint, {
       method: "POST",
       redirect: "error",
       credentials: "omit",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-        "User-Agent": `clearcut-mcp-stdio/${VERSION}`,
-      },
+      headers,
       body: JSON.stringify(msg),
       signal: AbortSignal.timeout(timeoutMs),
     });

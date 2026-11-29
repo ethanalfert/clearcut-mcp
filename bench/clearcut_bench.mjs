@@ -89,7 +89,7 @@ async function callMcpTool(endpoint, id, name, args) {
   const t0 = performance.now();
   const res = await fetch(endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.4" },
+    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.4.1" },
     body: JSON.stringify({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } }),
   });
   const ms = Math.round(performance.now() - t0);
@@ -115,7 +115,7 @@ export async function runBenchmark(endpoint = DEFAULT_URL) {
   }
   return {
     benchmark: "clearcut-bench",
-    version: "2.4.0",
+    version: "2.4.1",
     endpoint,
     total: BENCH_CASES.length,
     passed,
