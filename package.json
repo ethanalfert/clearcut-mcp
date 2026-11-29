@@ -1,6 +1,6 @@
 {
   "name": "clearcut-mcp",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "description": "Zero-sponsor U.S. grocery packaging truth, 21 CFR § 101.4 label audit, corporate buyout graph, store-matched swaps, and live FDA recall MCP server (stdio proxy to remote Streamable HTTP /mcp).",
   "type": "module",
   "bin": {

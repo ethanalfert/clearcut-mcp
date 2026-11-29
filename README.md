@@ -3,7 +3,7 @@
 **0% brand sponsorships. Zero diet preaching. Primary-record packaging verification across 471,605 U.S. grocery, beverage, supplement, and pet-food products.**
 
 `clearcut.` gives AI agents (Claude, ChatGPT, Cursor, OpenClaw, Hermes, and personal shopping assistants) deterministic, statute-backed answers to four things frontier LLMs routinely miss or hallucinate:
-- **Does the front of the box match the back?** (`CLEARCUT` · `BOUGHT OUT` · `STRAIGHT UP` · `CAUGHT` — strictly self-proving `21 CFR § 101.4` / `§ 101.9` / FDA PDCAAS contradictions, never diet policing)
+- **Does the front of the box match the back?** (`HONEST` · `BOUGHT OUT` · `CAUGHT` + neutral `formula_profile`: `minimal` vs. `processed` — exposing legal FDA labeling loopholes without diet policing)
 - **What is it actually made of by weight?** (Deterministic *Honest Label* + top-10 descending-weight decode under `21 CFR § 101.4`, including ephemeral `audit_ingredient_label` for 100% coverage on unseen products)
 - **Who quietly bought this indie-looking brand?** (2024–2026 CPG M&A graph: *Rao's → Campbell's $2.7B*, *Siete → PepsiCo $1.2B*, *Poppi → PepsiCo $1.95B*, *LesserEvil → Hershey $750M*, *Simple Mills → Flowers Foods $795M*, *Clif → Mondelēz $2.9B*, *Orijen → Mars $4.5B*)
 - **Is anything in the cart under an active FDA recall today?** (Live FDA Breaking Recalls RSS + openFDA Class I & II Food Enforcement, checked inline on `check_product_truth` and via `check_fda_recalls`)
@@ -47,19 +47,18 @@ Override the target endpoint with `--url https://<domain>/mcp` or `CLEARCUT_MCP_
 
 ### Exposed Tools (5)
 
-Every response returns `verdict_meaning`, `verdict_signals` (`front_contradicts_back`, `recipe_is_clean`, `conglomerate_owned`, `swap_intent`), `agent_guidance`, `citation_markdown`, `verified_at`, `evidence_basis`, and a `bulk_cart_api` pointer (`POST /api/agent/cart`).
+Every response returns `verdict_meaning`, `formula_profile` (`minimal` | `processed`), `verdict_signals` (`front_contradicts_back`, `recipe_is_clean`, `conglomerate_owned`, `recent_buyout_watch`, `swap_intent`), `agent_guidance`, `filed_label`, `possibly_outdated`, `citation_markdown`, `verified_at`, `evidence_basis`, and a `bulk_cart_api` pointer (`POST /api/agent/cart`).
 
-- **`CLEARCUT`:** Whole culinary ingredients, front matches back, independent (`swap_intent: "none_needed"`).
-- **`BOUGHT OUT`:** Still a clean recipe today (front matches back), quietly owned by a conglomerate — ownership watch, **not** a recipe defect.
-- **`STRAIGHT UP`:** Honest processed/indulgent product with zero label spin — never a health penalty (`flagged: false` on ingredients; neutral taxonomy in `note`; swaps strictly opt-in).
-- **`CAUGHT`:** Verified front-vs-back or 21 CFR § 101.4 / § 101.9 / PDCAAS / AAFCO contradiction (`swap_intent: "front_claim_replacement"`).
+- **`HONEST`:** Front matches back with zero misleading label loopholes. Paired with neutral `formula_profile` (`minimal` → `swap_intent: "none_needed"`; `processed` → never a health penalty, `flagged: false` on ingredients, swaps strictly opt-in).
+- **`BOUGHT OUT`:** Recent indie acquisition (`2021+`) whose recipe is still clean today — active recipe watch, **not** a recipe defect.
+- **`CAUGHT`:** Technically legal under FDA rules—and that's the catch. Front impression clashes with back-of-box weight order, serving math, or protein quality (`swap_intent: "claim_matched_alternative"`).
 
 | Tool | Input | What It Returns |
 | :--- | :--- | :--- |
-| `check_product_truth` | `{ query, store? }` | Blunt verdict (`CLEARCUT` \| `BOUGHT OUT` \| `STRAIGHT UP` \| `CAUGHT`), `evidence_basis`, Honest Label, Claims vs. Facts (`21 CFR § 101.4` / `§ 101.9` / FDA PDCAAS), parent ownership + sibling brands, inline cached `active_fda_recalls`, top-10 weight-ordered ingredients, and store-matched swaps |
+| `check_product_truth` | `{ query, store? }` | Blunt verdict (`HONEST` \| `BOUGHT OUT` \| `CAUGHT`), `formula_profile`, `evidence_basis`, Honest Label, filing date & freshness note, Claims vs. Facts, parent ownership + sibling brands, strict UPC/firm-verified `active_fda_recalls`, top-10 weight-ordered ingredients, and store-matched swaps |
 | `audit_ingredient_label` | `{ product_name, ingredients, brand_name?, sugars_g?, protein_g?, serving_size_g? }` | Deterministic ephemeral audit on any back-of-box ingredient string (100% product coverage) |
 | `who_owns_brand` | `{ brand_name }` | M&A acquisition history (parent, deal size, year), sibling brands under the same owner, and parent company truth record |
-| `find_clean_swap` | `{ query, store? }` | Verified `CLEARCUT` 1:1 counterparts in the exact `Form × Function × Species` bucket, tailored to `target`, `walmart`, `wholefoods`, `costco`, `kroger`, `traderjoes`, `aldi`, or `erewhon` |
+| `find_clean_swap` | `{ query, store? }` | Verified `HONEST` (minimal-ingredient) 1:1 counterparts in the exact same category, tailored to `target`, `walmart`, `wholefoods`, `costco`, `kroger`, `traderjoes`, `aldi`, or `erewhon` (abstains honestly if none exist) |
 | `check_fda_recalls` | `{ query? }` | Live merged FDA Breaking Recalls RSS + openFDA Class I & II Food Enforcement alerts |
 
 ---

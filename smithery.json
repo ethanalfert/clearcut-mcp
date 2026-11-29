@@ -2,7 +2,7 @@
   "name": "clearcut-truth-oracle",
   "displayName": "clearcut. — U.S. Grocery Truth, Ownership & Recall Oracle",
   "version": "2.4.1",
-  "description": "Zero-sponsor packaging truth oracle across 471,605 U.S. grocery, beverage, supplement, and pet-food products. Returns blunt 21 CFR § 101.4 Truth Verdicts (CLEARCUT | BOUGHT OUT | STRAIGHT UP | CAUGHT), Honest Labels, corporate M&A ownership, live FDA recalls, and store-matched swaps.",
+  "description": "Zero-sponsor packaging truth oracle across 471,605 U.S. grocery, beverage, supplement, and pet-food products. Returns blunt 21 CFR § 101.4 Truth Verdicts (HONEST | BOUGHT OUT | CAUGHT) + neutral formula_profile, Honest Labels, corporate M&A ownership, strict FDA recalls, and same-category swaps.",
   "transport": {
     "type": "streamable-http",
     "url": "https://clearcut.info/mcp"

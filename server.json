@@ -3,7 +3,7 @@
   "name": "io.github.ethanalfert/clearcut-mcp",
   "title": "clearcut. — U.S. Grocery Truth, Buyout & Recall Oracle",
   "description": "U.S. grocery label truth, 21 CFR 101.4 audits, corporate buyouts, clean swaps & live FDA recalls",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "websiteUrl": "https://clearcut.info",
   "repository": {
     "url": "https://github.com/ethanalfert/clearcut-mcp",

@@ -66,18 +66,18 @@ export const BENCH_CASES = [
   {
     id: "E03",
     category: "ephemeral_cfr",
-    question: "False-positive guard: Imitation crab dip with Sorbitol must NOT be stamped CAUGHT for 'No Added Sugar'",
+    question: "False-positive guard: Imitation crab dip with Sorbitol must get HONEST (processed), NOT CAUGHT",
     tool: "audit_ingredient_label",
     args: { brand_name: "INLAND MARKET", product_name: "Cajun Crab Dip", ingredients: "IMITATION CRAB POLLOCK, WATER, POTATO STARCH, WHEAT STARCH, SUGAR, SORBITOL, EGG WHITES, SOYBEAN OIL" },
-    check: (r) => r.verdict_stamp === "STRAIGHT UP" && !/Maltitol/i.test(r.summary || ""),
+    check: (r) => r.verdict_stamp === "HONEST" && r.formula_profile === "processed" && !/Maltitol/i.test(r.summary || ""),
   },
   {
     id: "E04",
     category: "ephemeral_cfr",
-    question: "False-positive guard: Plain M&Ms candy must get STRAIGHT UP (honest treat, not CAUGHT)",
+    question: "False-positive guard: Plain M&Ms candy must get HONEST (processed treat, not CAUGHT)",
     tool: "audit_ingredient_label",
     args: { brand_name: "M&M'S", product_name: "Milk Chocolate Candies", ingredients: "MILK CHOCOLATE, SUGAR, CORNSTARCH, LESS THAN 1% CORN SYRUP, DEXTRIN, COLORING" },
-    check: (r) => r.verdict_stamp === "STRAIGHT UP",
+    check: (r) => r.verdict_stamp === "HONEST" && r.formula_profile === "processed",
   },
 
   // Category 4: Store-Matched Swaps & Live FDA Recall Wire
@@ -89,7 +89,7 @@ async function callMcpTool(endpoint, id, name, args) {
   const t0 = performance.now();
   const res = await fetch(endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.4.1" },
+    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.5.0" },
     body: JSON.stringify({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } }),
   });
   const ms = Math.round(performance.now() - t0);
@@ -115,7 +115,7 @@ export async function runBenchmark(endpoint = DEFAULT_URL) {
   }
   return {
     benchmark: "clearcut-bench",
-    version: "2.4.1",
+    version: "2.5.0",
     endpoint,
     total: BENCH_CASES.length,
     passed,
