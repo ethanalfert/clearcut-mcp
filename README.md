@@ -2,7 +2,7 @@
 
 **0% brand sponsorships. Zero diet preaching. Primary-record packaging verification across 471,605 U.S. grocery, beverage, supplement, and pet-food products.**
 
-`clearcut.` gives AI agents (Claude, ChatGPT, Cursor, OpenClaw, Hermes, and personal shopping assistants) deterministic, statute-backed answers to four things frontier LLMs routinely miss or hallucinate:
+`clearcut.` gives AI agents (Claude, ChatGPT, Cursor, OpenClaw, Hermes, and personal shopping assistants) deterministic, statute-backed answers to things LLMs routinely miss or hallucinate:
 - **Does the front of the box match the back?** (`CLEARCUT` · `BOUGHT OUT` · `STRAIGHT UP` · `CAUGHT` — strictly self-proving `21 CFR § 101.4` / `§ 101.9` / FDA PDCAAS contradictions, never diet policing)
 - **What is it actually made of by weight?** (Deterministic *Honest Label* + top-10 descending-weight decode under `21 CFR § 101.4`, including ephemeral `audit_ingredient_label` for 100% coverage on unseen products)
 - **Who quietly bought this indie-looking brand?** (2024–2026 CPG M&A graph: *Rao's → Campbell's $2.7B*, *Siete → PepsiCo $1.2B*, *Poppi → PepsiCo $1.95B*, *LesserEvil → Hershey $750M*, *Simple Mills → Flowers Foods $795M*, *Clif → Mondelēz $2.9B*, *Orijen → Mars $4.5B*)
