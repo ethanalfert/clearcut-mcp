@@ -20,7 +20,7 @@
 
 import readline from "node:readline";
 
-const VERSION = "2.4.1";
+const VERSION = "2.5.1";
 const DEFAULT_ENDPOINT = "https://clearcut.info/mcp";
 const MAX_REQUEST_BYTES = 16_384;
 const MAX_RESPONSE_BYTES = 1_048_576;

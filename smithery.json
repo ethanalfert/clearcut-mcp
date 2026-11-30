@@ -1,8 +1,8 @@
 {
   "name": "clearcut-truth-oracle",
-  "displayName": "clearcut. — U.S. Grocery Truth, Ownership & Recall Oracle",
-  "version": "2.4.1",
-  "description": "Zero-sponsor packaging truth oracle across 471,605 U.S. grocery, beverage, supplement, and pet-food products. Returns blunt 21 CFR § 101.4 Truth Verdicts (HONEST | BOUGHT OUT | CAUGHT) + neutral formula_profile, Honest Labels, corporate M&A ownership, strict FDA recalls, and same-category swaps.",
+  "displayName": "clearcut. — Pre-Checkout Buyer-Side Grocery Verification Layer",
+  "version": "2.5.1",
+  "description": "Independent pre-checkout verification across 471,605 U.S. grocery, beverage, supplement, and pet filings. Returns deterministic PASS/WARN/BLOCK clearance with explicit record_freshness & recall_check_status, 21 CFR § 101.4/§ 101.9 legal label loopholes, 2021-2026 corporate buyouts, strict live FDA recalls, and claim-matched alternatives. 0% sponsored, 0% affiliate tags.",
   "transport": {
     "type": "streamable-http",
     "url": "https://clearcut.info/mcp"

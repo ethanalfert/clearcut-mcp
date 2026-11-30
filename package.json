@@ -1,7 +1,7 @@
 {
   "name": "clearcut-mcp",
-  "version": "2.5.0",
-  "description": "Zero-sponsor U.S. grocery packaging truth, 21 CFR § 101.4 label audit, corporate buyout graph, store-matched swaps, and live FDA recall MCP server (stdio proxy to remote Streamable HTTP /mcp).",
+  "version": "2.5.1",
+  "description": "Independent pre-checkout buyer-side verification MCP server across 471,605 U.S. grocery filings: deterministic PASS/WARN/BLOCK clearance, 21 CFR § 101.4/§ 101.9 legal label loopholes, filing freshness, 2021-2026 corporate buyouts, and strict live FDA recalls (0% sponsored, 0% affiliate tags).",
   "type": "module",
   "bin": {
     "clearcut-mcp": "bin/clearcut-mcp.mjs"

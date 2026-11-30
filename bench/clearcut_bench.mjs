@@ -81,7 +81,7 @@ export const BENCH_CASES = [
   },
 
   // Category 4: Store-Matched Swaps & Live FDA Recall Wire
-  { id: "L01", category: "swaps", question: "Find a verified Target 1:1 clean swap for Kraft Olive Oil Mayo", tool: "find_clean_swap", args: { query: "Kraft Mayo With Olive Oil", store: "target" }, check: (r) => (r.store_specific_matches?.length || 0) >= 1 },
+  { id: "L01", category: "swaps", question: "Find a verified Target 1:1 claim-matched alternative for Kraft Olive Oil Mayo", tool: "find_clean_swap", args: { query: "Kraft Mayo With Olive Oil", store: "target" }, check: (r) => (r.store_specific_matches?.length || 0) >= 1 },
   { id: "L02", category: "recalls", question: "Fetch live ongoing U.S. FDA Breaking RSS + openFDA Class I/II food recalls", tool: "check_fda_recalls", args: {}, check: (r) => r.ok === true && Array.isArray(r.recalls) },
 ];
 
@@ -89,7 +89,7 @@ async function callMcpTool(endpoint, id, name, args) {
   const t0 = performance.now();
   const res = await fetch(endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.5.0" },
+    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.5.1" },
     body: JSON.stringify({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } }),
   });
   const ms = Math.round(performance.now() - t0);
@@ -115,7 +115,7 @@ export async function runBenchmark(endpoint = DEFAULT_URL) {
   }
   return {
     benchmark: "clearcut-bench",
-    version: "2.5.0",
+    version: "2.5.1",
     endpoint,
     total: BENCH_CASES.length,
     passed,
