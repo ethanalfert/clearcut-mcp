@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ethanalfert/clearcut-mcp",
   "title": "clearcut. — Buyer-Side Grocery Verification Layer (MCP)",
-  "description": "Pre-checkout PASS/WARN/BLOCK verification over 471k U.S. food filings: legal FDA label loopholes, filing freshness, 2021-2026 buyouts & live FDA recalls",
+  "description": "Pre-checkout PASS/WARN/BLOCK grocery verification: 471k filings, buyouts & live FDA recalls",
   "version": "2.5.1",
   "websiteUrl": "https://clearcut.info",
   "repository": {
