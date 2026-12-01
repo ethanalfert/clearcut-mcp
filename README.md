@@ -1,14 +1,33 @@
-# `clearcut.` — Independent Buyer-Side Verification Layer (MCP Server)
+# `clearcut.` — Buyer-Side Grocery Verification Layer (MCP Server)
 
-**Retail product listings are seller-written ad copy, and retailers make ~$60B/yr selling shelf rank.**  
-`clearcut.` is the deterministic pre-checkout verification layer across **471,605 U.S. federal grocery, beverage, supplement, and pet filings** (`~76ms`, `0%` brand sponsorships, `0%` affiliate tags on MCP/APIs, zero diet preaching).
+**To an AI shopping agent, a retail product listing is seller-written ad copy — and retailers make ~$60B/yr selling top shelf rank.**  
+`clearcut.` is the independent pre-checkout verification layer across **471,605 U.S. federal grocery, beverage, supplement, and pet filings** (`~80ms`, `0%` brand sponsorships, `0%` affiliate tags on MCP/APIs, zero diet preaching).
 
-Every tool surfaces the **4 things sellers have an incentive to bury before checkout** — and emits a Stripe-Radar-style pre-checkout gate (`clearance`: **`PASS` | `WARN` | `BLOCK`**) with explicit epistemic honesty (`record_freshness`, `recall_check_status`, `verification_caveats` so a stale federal filing or unreachable recall feed is never disguised as "all clear"):
+Every check compares the **front-of-box ad** against the **back-of-box mandatory legal admission** — emitting a deterministic pre-checkout gate (`clearance`: **`PASS` | `WARN` | `BLOCK`**) with explicit epistemic honesty (`record_freshness`, `recall_check_status`, `verification_caveats` so a stale federal filing or unreachable recall feed is never disguised as verified certainty):
 
-1. **Legal FDA Label Loopholes (`21 CFR § 101.4` / `§ 101.9`):** Oil-neutral 0.25-second "0-Calorie" cooking sprays (both `$3` PAM Canola *and* `$9` Chosen Foods Avocado Oil), olive/avocado oil diluted with cheaper canola/soybean oil, zero-cream oil coffee creamers, protein products outnumbered by sugar, `0.0 PDCAAS` collagen padding, and verified sweetener splitting.
+1. **Legal FDA Label Loopholes (`21 CFR § 101.4` / `§ 101.9`):** Oil-neutral 0.25-second `"0-Calorie"` cooking sprays (`438` sprays across canola, soybean, olive, avocado & coconut oil all rounding `<5 kcal` to `0`), olive/avocado oil diluted with cheaper canola/soybean oil, zero-cream oil coffee creamers, protein products outnumbered by sugar, `0.0 PDCAAS` collagen padding, and verified sweetener splitting.
 2. **Stale Records & Live Label Verification:** Visible filing dates on every record, pre-2022 stale-filing & FDA PHO phase-out alerts, plus `audit_ingredient_label` (`record_freshness: "live_label"`) for 100% coverage on unseen or newly reformulated SKUs.
-3. **Quiet Corporate Buyouts (`2021+` Watchlist):** *Rao's → Campbell's ($2.7B)*, *Siete → PepsiCo ($1.2B)*, *Poppi → PepsiCo ($1.95B)*, *LesserEvil → Hershey ($750M)*, *Simple Mills → Flowers Foods ($795M)*, *Clif → Mondelēz ($2.9B)*, *Orijen → Mars ($4.5B)* — calmly confirming when a recipe is still untouched today.
+3. **Quiet Corporate Buyouts (`2021+` Watchlist) & Store-Brand Truth:** *Rao's → Campbell's ($2.7B)*, *Siete → PepsiCo ($1.2B)*, *Poppi → PepsiCo ($1.95B)*, *LesserEvil → Hershey ($750M)*, *Simple Mills → Flowers Foods ($795M)*, *Clif → Mondelēz ($2.9B)*, *Orijen → Mars ($4.5B)* — calmly confirming when a recipe is still untouched today, and separating retailer store brands (*Kirkland → Costco*, *Great Value → Walmart*, *365 → Amazon/Whole Foods*) from unmapped corporate filers.
 4. **Live FDA Food Recalls:** Merged FDA Breaking Recalls RSS + openFDA Class I & II Food Enforcement, matched strictly by exact UPC or verified recalling firm (never false-linking unrelated brands by generic product name).
+
+---
+
+## Why Shopping Agents Need a Buyer-Side Gate (10/10 Everyday Shelf Leaders Trigger `WARN`)
+
+Cheap ingredient substitutions generate the gross margin that buys eye-level and `#1` Sponsored shelf placement:
+
+| Everyday Search | Dominant Shelf Leader | Back-Label Legal Admission (`clearcut.`) | Same-Aisle `HONEST` Counterpart |
+| :--- | :--- | :--- | :--- |
+| `olive oil mayonnaise` | **Kraft Mayo With Olive Oil** (`CAUGHT`) | `#1 Water`, cut with refined canola & soybean oil | **Sir Kensington's Avocado Oil Mayo** (`8 ing`, `#1 Avocado Oil`) |
+| `0 calorie cooking spray` | **PAM Original Spray** (`CAUGHT`) | `0.25s` mist rounds `100% oil` (`<5 kcal`) to `0 Calories` | **Chosen Foods 100% Pure Avocado Oil** (`1 ing`, liquid oil) |
+| `vanilla coffee creamer` | **Coffee-mate French Vanilla** (`CAUGHT`) | `#1 Water`, `#2 Sugar`, `#3 Vegetable Oil` (`0%` real cream) | **Organic Valley French Vanilla Half & Half** (`5 ing`, real milk & cream) |
+| `kids organic oatmeal bar` | **Clif Kid Zbar** (`CAUGHT` · Mondelēz) | Splits sweetness across `4` syrups/sugars so Oats keep `#1` | **Lärabar Cherry Pie Bar** (`3 ing`: dates, almonds, cherries) |
+| `collagen protein powder` | **Vital Proteins Collagen** (`CAUGHT` · Nestlé) | Sells `18g Protein`; bovine-hide collagen scores `0.0` FDA PDCAAS | **Tera's Whey Unsweetened Isolate** (`2 ing`, `1.0` PDCAAS) |
+| `hazelnut cocoa spread` | **Nutella Hazelnut Spread** (`CAUGHT`) | Opens with `#1 Sugar` and `#2 Palm Oil` ahead of hazelnuts | **Cocofuel Dark Chocolate Almond Butter** (`5 ing`, nut-first) |
+| `guacamole dip` | **Great Value Guacamole Dip** (`CAUGHT`) | `#1 Water` and `#2 Soybean Oil` outweigh avocado | **Fresh & Easy Authentic Guacamole** (`#1 Avocado`) |
+| `maple pancake syrup` | **Kroger Maple Pancake Syrup** (`CAUGHT`) | `#1 High Fructose Corn Syrup` (`0%` real maple syrup base) | **Spring Tree 100% Pure Maple Syrup** (`1 ing`) |
+| `grain free salmon dog food` | **Blue Buffalo Wilderness** (`CAUGHT` · Gen. Mills) | Splits peas/legumes across `4` lines so Salmon keeps `#1` | **Open Farm RawMix Dry Dog Food** (`#1 Beef`, `#2 Whitefish`) |
+| `italian marinara sauce` | **Rao's Homemade Marinara** (`BOUGHT OUT`) | Untouched `8`-ingredient recipe — acquired by Campbell's (`$2.7B`, 2024) | **Tuttorosso Organic Marinara** (`#1 Organic Tomatoes`, family-owned) |
 
 ---
 
@@ -16,7 +35,7 @@ Every tool surfaces the **4 things sellers have an incentive to bury before chec
 
 - **Endpoint:** `https://clearcut.info/mcp`
 - **Transport:** Streamable HTTP (`JSON-RPC 2.0`)
-- **Discovery:** `GET /mcp` · `GET /llms.txt` · `GET /SKILL.md` · `GET /.well-known/openapi.json` · `GET /.well-known/agent.json` · HTTP `Link: </mcp>; rel="mcp-server"`
+- **Discovery:** `GET /mcp` · `GET /llms.txt` · `GET /SKILL.md` · `GET /.well-known/openapi.json` · `GET /.well-known/agent.json`
 
 ```json
 {
@@ -43,7 +62,7 @@ Zero runtime dependencies (`node >= 18`). Hardened read-only JSON-RPC 2.0 stdio 
 }
 ```
 
-Override the target endpoint with `--url https://<domain>/mcp` or `CLEARCUT_MCP_URL=https://<domain>/mcp`.
+Override the target endpoint with `--url https://YOUR_DOMAIN/mcp` or `CLEARCUT_MCP_URL=https://YOUR_DOMAIN/mcp`.
 
 ---
 
@@ -96,9 +115,9 @@ export async function verifyBeforeCheckout(query, store = "target") {
 
 | Tool | Input | What It Returns |
 | :--- | :--- | :--- |
-| `check_product_truth` | `{ query, store? }` | `clearance` (`PASS`\|`WARN`\|`BLOCK`), `clearance_reasons`, `record_freshness`, `recall_check_status`, `verification_caveats`, `verdict_stamp`, `formula_profile`, Honest Label, Claims vs. Facts, ownership + sibling brands, strict UPC/firm `active_fda_recalls`, top-10 weight-order ingredients, store-matched alternatives, and `citation_markdown` |
+| `check_product_truth` | `{ query, store? }` | `clearance` (`PASS`\|`WARN`\|`BLOCK`), `clearance_reasons`, `record_freshness`, `recall_check_status`, `verification_caveats`, `verdict_stamp`, `formula_profile`, Honest Label, Claims vs. Facts, ownership (`ownership_status`, `parent_company`, `sibling_brands`), strict UPC/firm `active_fda_recalls`, top-10 weight-order ingredients, store-matched alternatives, and `citation_markdown` |
 | `audit_ingredient_label` | `{ product_name, ingredients, brand_name?, sugars_g?, protein_g?, serving_size_g? }` | Deterministic ephemeral `21 CFR § 101.4 / § 101.9` audit on any scraped or OCR'd ingredient string (`record_freshness: "live_label"`, 100% coverage) |
-| `who_owns_brand` | `{ brand_name }` | M&A acquisition history (parent, deal size, year), sibling brands under the same owner, and parent company record |
+| `who_owns_brand` | `{ brand_name }` | Corporate M&A acquisition history, retailer store-brand attribution, sibling brands under the same owner, and parent company record |
 | `find_clean_swap` | `{ query, store? }` | Verified `HONEST` 1:1 claim-matched alternatives in the exact same category (`target`, `walmart`, `wholefoods`, `costco`, `kroger`, `traderjoes`, `aldi`, `erewhon`) — abstains honestly when no match exists; 0% affiliate tags |
 | `check_fda_recalls` | `{ query? }` | Live merged FDA Breaking Recalls RSS + openFDA Class I & II Food Enforcement alerts (`live: true\|false` status reported explicitly) |
 
@@ -112,7 +131,7 @@ node bench/clearcut_bench.mjs
 ```
 
 2. **Naked Frontier LLM vs. `clearcut.` Pre-Checkout Shopping-Trap Eval (20 Traps):**
-Tests legal FDA loopholes (incl. oil-neutral `$3` PAM *and* `$9` Chosen Foods Avocado Oil Spray), 2024–2026 buyouts, live back-label math, anti-wellness false-positive restraint (M&M's, Doritos, Mott's, Cajun Crab Dip must stay `HONEST`/`PASS`), and live FDA recalls:
+Tests legal FDA loopholes (incl. oil-neutral PAM Canola *and* Chosen Foods Pure Avocado Oil Spray), 2024–2026 buyouts, live back-label math, anti-wellness false-positive restraint (M&M's, Doritos, Mott's, Cajun Crab Dip must stay `HONEST`/`PASS`), and live FDA recalls:
 ```bash
 # Verify clearcut. MCP only (no API key needed):
 node bench/llm_vs_clearcut.mjs --clearcut-only --markdown

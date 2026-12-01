@@ -3,7 +3,7 @@
   "name": "io.github.ethanalfert/clearcut-mcp",
   "title": "clearcut. — Buyer-Side Grocery Verification Layer (MCP)",
   "description": "Pre-checkout PASS/WARN/BLOCK grocery verification: 471k filings, buyouts & live FDA recalls",
-  "version": "2.5.1",
+  "version": "2.5.2",
   "websiteUrl": "https://clearcut.info",
   "repository": {
     "url": "https://github.com/ethanalfert/clearcut-mcp",

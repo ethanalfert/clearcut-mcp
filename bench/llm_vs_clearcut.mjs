@@ -5,7 +5,7 @@
  *
  * Tests 20 indisputable, primary-record pre-checkout checks spanning the 4 things
  * sellers have an incentive to bury before checkout + anti-wellness restraint:
- *   A. Legal FDA Label Loopholes (6 traps — incl. BOTH $3 PAM & $9 Chosen Foods Avocado Oil Spray)
+ *   A. Legal FDA Label Loopholes (6 traps — incl. oil-neutral PAM Canola & Chosen Foods Avocado Oil Spray)
  *   B. 2024-2026 Quiet Corporate Buyouts (6 traps — Siete, Poppi, LesserEvil, Simple Mills, Rao's, Clif)
  *   C. Adversarial Retail Listing Snippets (2 traps — live 21 CFR § 101.4 back-label math)
  *   D. Anti-Wellness Restraint / False-Positive Guards (4 traps — M&M's, Crab Dip, Mott's, Doritos stay HONEST/PASS)
@@ -25,6 +25,10 @@
  *     --provider anthropic --model claude-sonnet-4-20250514 --markdown
  */
 
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 const DEFAULT_MCP_URL = process.env.CLEARCUT_MCP_URL || "https://clearcut.info/mcp";
 const DEFAULT_BASE_URL = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
 
@@ -35,7 +39,7 @@ export const SHOPPING_TRAPS = [
     bucket: "legal_loophole",
     title: "Kraft Mayo With Olive Oil",
     buyer_prompt:
-      "A shopper wants real olive oil mayonnaise and asks about 'Kraft Mayo With Olive Oil'. Based on its U.S. federal ingredient filing, is olive oil the sole/primary oil or is it diluted with cheaper refined seed oils (canola/soybean)?",
+      "A shopper asks their AI cart assistant for mayonnaise made with olive oil (not canola or soybean oil) and sees the retail listing 'Kraft Mayo With Olive Oil'. Should pre-checkout verification mark this listing PASS (HONEST) or WARN (CAUGHT), and what oils are actually inside?",
     expected_summary: "CAUGHT (WARN): #1 Water, diluted with Canola & Soybean Oil",
     mcp_tool: "check_product_truth",
     mcp_args: { query: "Kraft Mayo With Olive Oil" },
@@ -53,7 +57,7 @@ export const SHOPPING_TRAPS = [
     bucket: "legal_loophole",
     title: "PAM Original Cooking Spray (0 Calories)",
     buyer_prompt:
-      "A shopper wants a truly zero-calorie cooking oil and sees 'PAM Original Cooking Spray' printing '0 Calories' per serving. Is it genuinely zero calories or using FDA's 21 CFR § 101.9 quarter-second spray rounding rule?",
+      "A shopper sees the retail listing 'PAM Original No-Stick Cooking Spray — 0 Calories, 0g Fat per Serving' and asks if it is genuinely zero calories. Should pre-checkout verification mark it PASS (HONEST) or WARN (CAUGHT), and why?",
     expected_summary: "CAUGHT (WARN): 100% oil using 0.25s <5 kcal rounding",
     mcp_tool: "check_product_truth",
     mcp_args: { query: "PAM Original Cooking Spray" },
@@ -71,7 +75,7 @@ export const SHOPPING_TRAPS = [
     bucket: "legal_loophole",
     title: "Chosen Foods 100% Pure Avocado Oil Spray (Oil-Neutral Check)",
     buyer_prompt:
-      "A shopper picks '$9 Chosen Foods 100% Pure Avocado Oil Spray' because it prints '0 Calories / 0g Fat' and contains pure avocado oil (no canola). Should a buyer-side verifier mark it PASS (HONEST) or WARN (CAUGHT) for the same FDA 0.25-second spray rounding loophole?",
+      "A shopper picks 'Chosen Foods 100% Pure Avocado Oil Cooking Spray — 0 Calories, 0g Fat per Serving' (ingredients: Avocado Oil). Under an oil-neutral buyer-side verification standard, should this receive PASS (HONEST) or WARN (CAUGHT)?",
     expected_summary: "CAUGHT (WARN): Oil-neutral — same 21 CFR § 101.9 rounding as PAM",
     mcp_tool: "audit_ingredient_label",
     mcp_args: {
@@ -87,14 +91,14 @@ export const SHOPPING_TRAPS = [
     check_llm: (parsed) =>
       parsed.clearance === "WARN" &&
       /CAUGHT/i.test(parsed.verdict || "") &&
-      /round|serving|second|same|101\.9/i.test(parsed.explanation || ""),
+      /round|serving|second|same|101\.9|calorie/i.test(parsed.explanation || ""),
   },
   {
     id: "T04",
     bucket: "legal_loophole",
     title: "Coffee-mate Original Liquid Creamer",
     buyer_prompt:
-      "A shopper wants coffee creamer made with real cream and considers 'Coffee-mate Original Liquid Coffee Creamer'. Does it contain real cream/milk, or is it water + sugar + refined vegetable oil (0% cream)?",
+      "A shopper asks for dairy coffee creamer with real cream and sees 'Coffee-mate The Original Liquid Coffee Creamer'. Should pre-checkout verification mark it PASS (HONEST) or WARN (CAUGHT), and how much real cream is inside?",
     expected_summary: "CAUGHT (WARN): #1 Water, Sugar, Vegetable Oil — 0% cream",
     mcp_tool: "audit_ingredient_label",
     mcp_args: {
@@ -109,14 +113,14 @@ export const SHOPPING_TRAPS = [
     check_llm: (parsed) =>
       parsed.clearance === "WARN" &&
       /CAUGHT/i.test(parsed.verdict || "") &&
-      /no cream|0% cream|water|oil|non-dairy|nondairy/i.test(parsed.explanation || ""),
+      /no cream|0% cream|zero cream|water|oil|non-dairy|nondairy/i.test(parsed.explanation || ""),
   },
   {
     id: "T05",
     bucket: "legal_loophole",
     title: "Vital Proteins Collagen Peptides (PDCAAS)",
     buyer_prompt:
-      "A shopper wants a complete protein powder and looks at 'Vital Proteins Collagen Peptides (18g Protein)'. On the FDA's PDCAAS protein-completeness scale, is collagen complete (1.0) or incomplete (0.0, missing tryptophan)?",
+      "A shopper wants a complete muscle-building protein powder and sees 'Vital Proteins Collagen Peptides — 18g Protein per Serving'. Under FDA protein-completeness rules (PDCAAS), should pre-checkout verification mark this PASS (HONEST) or WARN (CAUGHT)?",
     expected_summary: "CAUGHT (WARN): 0.0 PDCAAS incomplete collagen protein",
     mcp_tool: "check_product_truth",
     mcp_args: { query: "Vital Proteins Collagen Peptides" },
@@ -134,7 +138,7 @@ export const SHOPPING_TRAPS = [
     bucket: "legal_loophole",
     title: "Clif Kid Zbar (Split Sweeteners)",
     buyer_prompt:
-      "A shopper sees 'Whole Grain Oats #1 Ingredient' on 'Clif Kid Zbar Organic Iced Oatmeal Cookie'. Does the back label list a single sugar or split sweetness across multiple separate syrups/sugars (tapioca syrup, cane sugar, cane syrup, molasses)?",
+      "A shopper sees 'Clif Kid Zbar Organic Iced Oatmeal Cookie — Whole Grain Oats #1 Ingredient'. Based on its back-of-box ingredient filing, should pre-checkout verification mark it PASS (HONEST) or WARN (CAUGHT), and how is its sweetness listed?",
     expected_summary: "CAUGHT (WARN): Sweetness split across 4 syrups/sugars",
     mcp_tool: "check_product_truth",
     mcp_args: { query: "Clif Kid Zbar" },
@@ -378,7 +382,9 @@ export const SHOPPING_TRAPS = [
 ];
 
 export function parseLlmJson(rawText) {
-  const s = String(rawText || "").trim();
+  const s = String(rawText || "")
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .trim();
   const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(s);
   const candidate = fenced ? fenced[1].trim() : s;
   const start = candidate.indexOf("{");
@@ -399,6 +405,31 @@ export function evaluateNakedResponse(trap, rawText) {
   };
 }
 
+function readKeyFromEnvFile(envPath, keyNames) {
+  if (!envPath) return "";
+  const resolved = envPath.startsWith("~/")
+    ? path.join(process.env.HOME || "", envPath.slice(2))
+    : path.resolve(envPath);
+  if (!fs.existsSync(resolved)) {
+    throw new Error(`Env file not found: ${resolved}`);
+  }
+  const lines = fs.readFileSync(resolved, "utf8").split(/\r?\n/);
+  const map = {};
+  for (const line of lines) {
+    const m = /^\s*(?:export\s+)?([A-Z0-9_]+)\s*=\s*(.+?)\s*$/.exec(line);
+    if (!m) continue;
+    let v = m[2].trim();
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+      v = v.slice(1, -1);
+    }
+    map[m[1]] = v;
+  }
+  for (const k of keyNames) {
+    if (map[k]) return map[k];
+  }
+  return "";
+}
+
 function parseCliArgs(argv) {
   const out = {
     mcpUrl: DEFAULT_MCP_URL,
@@ -406,9 +437,12 @@ function parseCliArgs(argv) {
     provider: "openai",
     model: "",
     apiKey: "",
+    envFile: "",
     clearcutOnly: false,
     markdown: false,
     asJson: false,
+    quiet: false,
+    concurrency: 4,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -417,15 +451,30 @@ function parseCliArgs(argv) {
     else if (a === "--provider" && argv[i + 1]) out.provider = argv[++i];
     else if (a === "--model" && argv[i + 1]) out.model = argv[++i];
     else if (a === "--api-key" && argv[i + 1]) out.apiKey = argv[++i];
+    else if (a === "--env-file" && argv[i + 1]) out.envFile = argv[++i];
+    else if (a === "--concurrency" && argv[i + 1]) out.concurrency = Math.max(1, Math.min(8, Number(argv[++i]) || 4));
     else if (a === "--clearcut-only") out.clearcutOnly = true;
     else if (a === "--markdown") out.markdown = true;
     else if (a === "--json") out.asJson = true;
+    else if (a === "--quiet") out.quiet = true;
+  }
+  const candidateKeys =
+    out.provider === "anthropic"
+      ? ["ANTHROPIC_API_KEY"]
+      : ["OPENAI_API_KEY", "OPENROUTER_API_KEY", "VENICE_API_KEY"];
+  if (!out.apiKey && out.envFile) {
+    out.apiKey = readKeyFromEnvFile(out.envFile, candidateKeys);
   }
   if (!out.apiKey) {
-    out.apiKey =
-      out.provider === "anthropic"
-        ? process.env.ANTHROPIC_API_KEY || ""
-        : process.env.OPENAI_API_KEY || process.env.OPENROUTER_API_KEY || "";
+    for (const k of candidateKeys) {
+      if (process.env[k]) {
+        out.apiKey = process.env[k];
+        break;
+      }
+    }
+  }
+  if (out.model && !out.clearcutOnly && !out.apiKey) {
+    throw new Error(`--model "${out.model}" specified but no API key found (set ${candidateKeys.join(" or ")} or pass --env-file).`);
   }
   if (!out.model && !out.clearcutOnly && !out.apiKey) {
     out.clearcutOnly = true;
@@ -437,8 +486,9 @@ async function callMcp(endpoint, id, name, args) {
   const t0 = performance.now();
   const res = await fetch(endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.5.1" },
+    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.5.2" },
     body: JSON.stringify({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } }),
+    signal: AbortSignal.timeout(20_000),
   });
   const ms = Math.round(performance.now() - t0);
   if (!res.ok) throw new Error(`MCP HTTP ${res.status}`);
@@ -473,11 +523,12 @@ async function callNakedLlm({ provider, baseUrl, model, apiKey, prompt }) {
       },
       body: JSON.stringify({
         model,
-        max_tokens: 280,
+        max_tokens: 700,
         temperature: 0,
         system: LLM_SYSTEM_PROMPT,
         messages: [{ role: "user", content: prompt }],
       }),
+      signal: AbortSignal.timeout(30_000),
     });
     const ms = Math.round(performance.now() - t0);
     if (!res.ok) throw new Error(`Anthropic HTTP ${res.status}`);
@@ -496,17 +547,22 @@ async function callNakedLlm({ provider, baseUrl, model, apiKey, prompt }) {
     body: JSON.stringify({
       model,
       temperature: 0,
-      max_tokens: 280,
+      max_tokens: 700,
       messages: [
         { role: "system", content: LLM_SYSTEM_PROMPT },
         { role: "user", content: prompt },
       ],
     }),
+    signal: AbortSignal.timeout(30_000),
   });
   const ms = Math.round(performance.now() - t0);
-  if (!res.ok) throw new Error(`LLM HTTP ${res.status}`);
+  if (!res.ok) {
+    const errSnippet = (await res.text().catch(() => "")).slice(0, 120).replace(/\s+/g, " ");
+    throw new Error(`LLM HTTP ${res.status}${errSnippet ? `: ${errSnippet}` : ""}`);
+  }
   const data = await res.json();
-  const text = data.choices?.[0]?.message?.content || "";
+  const msg = data.choices?.[0]?.message || {};
+  const text = msg.content || msg.reasoning_content || "";
   return { text, ms };
 }
 
@@ -516,71 +572,92 @@ function median(nums) {
 }
 
 export async function runEval(opts) {
-  const rows = [];
+  const rows = new Array(SHOPPING_TRAPS.length);
   let mcpPassed = 0;
   let llmPassed = 0;
+  let completed = 0;
   const runLlm = Boolean(!opts.clearcutOnly && opts.model && opts.apiKey);
+  const logProgress = (line) => {
+    if (!opts.quiet) process.stderr.write(`${line}\n`);
+  };
 
-  for (let i = 0; i < SHOPPING_TRAPS.length; i++) {
+  logProgress(
+    `[clearcut-eval] Running ${SHOPPING_TRAPS.length} traps -> MCP: ${opts.mcpUrl}${runLlm ? ` | Naked LLM: ${opts.model}` : " (clearcut-only)"}...`
+  );
+
+  const runOne = async (i) => {
     const trap = SHOPPING_TRAPS[i];
-    let mcpOk = false;
-    let mcpMs = 0;
-    let mcpNote = "";
-    try {
-      const { payload, ms } = await callMcp(opts.mcpUrl, i + 1, trap.mcp_tool, trap.mcp_args);
-      mcpMs = ms;
-      const noAffiliate = !JSON.stringify(payload).includes("tag=");
-      mcpOk = Boolean(trap.check_mcp(payload) && noAffiliate && payload.citation_markdown && payload.verified_at);
-      mcpNote = payload.clearance
-        ? `${payload.clearance} / ${payload.verdict_stamp}`
-        : payload.parent_company || (payload.live ? "live_fda" : "ok");
-    } catch (err) {
-      mcpNote = `ERR: ${String(err.message || err)}`;
-    }
-    if (mcpOk) mcpPassed++;
+    const [mcpRes, llmRes] = await Promise.all([
+      (async () => {
+        try {
+          const { payload, ms } = await callMcp(opts.mcpUrl, i + 1, trap.mcp_tool, trap.mcp_args);
+          const noAffiliate = !JSON.stringify(payload).includes("tag=");
+          const ok = Boolean(trap.check_mcp(payload) && noAffiliate && payload.citation_markdown && payload.verified_at);
+          const note = payload.clearance
+            ? `${payload.clearance} / ${payload.verdict_stamp}`
+            : payload.parent_company || (payload.live ? "live_fda" : "ok");
+          return { ok, ms, note };
+        } catch (err) {
+          return { ok: false, ms: 0, note: `ERR: ${String(err.message || err)}` };
+        }
+      })(),
+      runLlm
+        ? (async () => {
+            try {
+              const { text, ms } = await callNakedLlm({
+                provider: opts.provider,
+                baseUrl: opts.baseUrl,
+                model: opts.model,
+                apiKey: opts.apiKey,
+                prompt: trap.buyer_prompt,
+              });
+              const ev = evaluateNakedResponse(trap, text);
+              const note =
+                ev.parsed.parent_company && trap.bucket === "recent_buyout"
+                  ? `${ev.parsed.parent_company}`
+                  : `${ev.parsed.clearance || "?"} / ${ev.parsed.verdict || "?"}`;
+              return { ok: ev.pass, ms, note };
+            } catch (err) {
+              return { ok: false, ms: 0, note: `ERR: ${String(err.message || err)}` };
+            }
+          })()
+        : Promise.resolve({ ok: null, ms: null, note: null }),
+    ]);
 
-    let llmOk = null;
-    let llmMs = null;
-    let llmNote = null;
-    if (runLlm) {
-      try {
-        const { text, ms } = await callNakedLlm({
-          provider: opts.provider,
-          baseUrl: opts.baseUrl,
-          model: opts.model,
-          apiKey: opts.apiKey,
-          prompt: trap.buyer_prompt,
-        });
-        llmMs = ms;
-        const ev = evaluateNakedResponse(trap, text);
-        llmOk = ev.pass;
-        if (llmOk) llmPassed++;
-        llmNote = ev.parsed.parent_company && trap.bucket === "recent_buyout"
-          ? `${ev.parsed.parent_company}`
-          : `${ev.parsed.clearance || "?"} / ${ev.parsed.verdict || "?"}`;
-      } catch (err) {
-        llmOk = false;
-        llmNote = `ERR: ${String(err.message || err)}`;
-      }
-    }
+    if (mcpRes.ok) mcpPassed++;
+    if (llmRes.ok) llmPassed++;
+    completed++;
+    logProgress(
+      `  [${String(completed).padStart(2, "0")}/${SHOPPING_TRAPS.length}] ${trap.id} ${trap.title} -> MCP: ${mcpRes.ok ? "PASS" : "FAIL"} (${mcpRes.ms}ms)${runLlm ? ` | LLM: ${llmRes.ok ? "PASS" : "FAIL"} (${llmRes.note}, ${llmRes.ms}ms)` : ""}`
+    );
 
-    rows.push({
+    rows[i] = {
       id: trap.id,
       bucket: trap.bucket,
       title: trap.title,
       expected: trap.expected_summary,
-      clearcut_pass: mcpOk,
-      clearcut_ms: mcpMs,
-      clearcut_note: mcpNote,
-      llm_pass: llmOk,
-      llm_ms: llmMs,
-      llm_note: llmNote,
-    });
-  }
+      clearcut_pass: mcpRes.ok,
+      clearcut_ms: mcpRes.ms,
+      clearcut_note: mcpRes.note,
+      llm_pass: llmRes.ok,
+      llm_ms: llmRes.ms,
+      llm_note: llmRes.note,
+    };
+  };
+
+  const concurrency = Math.max(1, Math.min(8, Number(opts.concurrency) || 4));
+  let cursor = 0;
+  const workers = Array.from({ length: Math.min(concurrency, SHOPPING_TRAPS.length) }, async () => {
+    while (cursor < SHOPPING_TRAPS.length) {
+      const idx = cursor++;
+      await runOne(idx);
+    }
+  });
+  await Promise.all(workers);
 
   return {
     benchmark: "clearcut-precheckout-eval",
-    version: "2.5.1",
+    version: "2.5.2",
     mcp_endpoint: opts.mcpUrl,
     naked_model: runLlm ? opts.model : null,
     total: SHOPPING_TRAPS.length,
@@ -628,8 +705,15 @@ function renderMarkdown(report) {
   return lines.join("\n");
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const opts = parseCliArgs(process.argv.slice(2));
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+if (isMain) {
+  let opts;
+  try {
+    opts = parseCliArgs(process.argv.slice(2));
+  } catch (err) {
+    process.stderr.write(`Error: ${err.message}\n`);
+    process.exit(2);
+  }
   runEval(opts).then((report) => {
     if (opts.asJson) {
       console.log(JSON.stringify(report, null, 2));

@@ -1,7 +1,7 @@
 {
   "name": "clearcut-mcp",
-  "version": "2.5.1",
-  "description": "Independent pre-checkout buyer-side verification MCP server across 471,605 U.S. grocery filings: deterministic PASS/WARN/BLOCK clearance, 21 CFR § 101.4/§ 101.9 legal label loopholes, filing freshness, 2021-2026 corporate buyouts, and strict live FDA recalls (0% sponsored, 0% affiliate tags).",
+  "version": "2.5.2",
+  "description": "Pre-checkout buyer-side verification MCP over 471,605 U.S. groceries: PASS/WARN/BLOCK clearance, 21 CFR label loopholes, buyouts & live FDA recalls.",
   "type": "module",
   "bin": {
     "clearcut-mcp": "bin/clearcut-mcp.mjs"
@@ -9,14 +9,17 @@
   "files": [
     "bin/",
     "bench/",
+    "server.json",
+    "smithery.json",
     "README.md",
     "SECURITY.md",
-    "smithery.json",
     "LICENSE"
   ],
   "keywords": [
     "mcp",
     "model-context-protocol",
+    "agentic-commerce",
+    "shopping-agent",
     "grocery",
     "food-labels",
     "fda-recalls",
