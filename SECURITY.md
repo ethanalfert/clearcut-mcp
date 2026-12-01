@@ -11,7 +11,7 @@
   - Enforces exact `/mcp` path and rejects embedded URL credentials, query parameters, hash fragments, RFC1918 private IPs, and cloud link-local/metadata addresses (`169.254.169.254`, `fe80::`, `metadata.google.internal`).
   - Disables HTTP redirects (`redirect: "error"`) and ambient credentials (`credentials: "omit"`).
   - Enforces a strict MCP JSON-RPC 2.0 method allowlist, a `16 KB` stdin request limit, a `1 MB` streamed upstream response cap, bounded per-request timeouts (`1s–30s`), and control-character sanitization on stderr logs.
-- **Strictly read-only upstream oracle:** All 5 exposed MCP tools (`check_product_truth`, `audit_ingredient_label`, `who_owns_brand`, `find_clean_swap`, `check_fda_recalls`) are read-only and cannot mutate any canonical product record.
+- **Strictly read-only upstream oracle:** All 6 exposed MCP tools (`check_product_truth`, `audit_ingredient_label`, `who_owns_brand`, `find_clean_swap`, `check_fda_recalls`, `verify_cart_clearance`), plus read-only MCP `prompts` and `resources`, cannot mutate any canonical product record.
 
 ## Reporting a Vulnerability
 

@@ -6,7 +6,8 @@
  *
  * Security model:
  * - Strictly read-only JSON-RPC 2.0 MCP method allowlist (`initialize`, `notifications/initialized`,
- *   `ping`, `tools/list`, `tools/call`).
+ *   `notifications/cancelled`, `ping`, `tools/list`, `tools/call`, `prompts/list`, `prompts/get`,
+ *   `resources/list`, `resources/read`).
  * - HTTPS-only remote endpoints (explicit loopback `http://127.0.0.1` / `localhost` allowed for local dev),
  *   exact `/mcp` path, rejects credentials/query/hash/private/link-local IPs, disables HTTP redirects
  *   (`redirect: "error"`) and ambient credentials (`credentials: "omit"`).
@@ -27,9 +28,14 @@ const MAX_RESPONSE_BYTES = 1_048_576;
 const ALLOWED_METHODS = new Set([
   "initialize",
   "notifications/initialized",
+  "notifications/cancelled",
   "ping",
   "tools/list",
   "tools/call",
+  "prompts/list",
+  "prompts/get",
+  "resources/list",
+  "resources/read",
 ]);
 
 function sanitizeLog(val, maxLen = 240) {

@@ -27,6 +27,7 @@
     "audit_ingredient_label",
     "who_owns_brand",
     "find_clean_swap",
-    "check_fda_recalls"
+    "check_fda_recalls",
+    "verify_cart_clearance"
   ]
 }

@@ -105,7 +105,7 @@ export async function verifyBeforeCheckout(query, store = "target") {
 
 ---
 
-### Pre-Checkout Gate (`clearance`) & Exposed Tools (5)
+### Pre-Checkout Gate (`clearance`) & Exposed Tools (6)
 
 | Clearance | Meaning | Expected Agent Action |
 | :--- | :--- | :--- |
@@ -120,6 +120,7 @@ export async function verifyBeforeCheckout(query, store = "target") {
 | `who_owns_brand` | `{ brand_name }` | Corporate M&A acquisition history, retailer store-brand attribution, sibling brands under the same owner, and parent company record |
 | `find_clean_swap` | `{ query, store? }` | Verified `HONEST` 1:1 claim-matched alternatives in the exact same category (`target`, `walmart`, `wholefoods`, `costco`, `kroger`, `traderjoes`, `aldi`, `erewhon`) — abstains honestly when no match exists; 0% affiliate tags |
 | `check_fda_recalls` | `{ query? }` | Live merged FDA Breaking Recalls RSS + openFDA Class I & II Food Enforcement alerts (`live: true\|false` status reported explicitly) |
+| `verify_cart_clearance` | `{ items: [...1-25], store? }` | Uncrippled multi-item cart clearance (`PASS`\|`WARN`\|`BLOCK`) across names, UPCs, or live-scraped `{ name, upc, ingredients }` objects + `visual_basket_receipt_url` |
 
 ---
 
