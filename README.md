@@ -66,11 +66,13 @@ Override the target endpoint with `--url https://YOUR_DOMAIN/mcp` or `CLEARCUT_M
 
 ---
 
-## Give Your AI Street Smarts (3-Line Copy-Paste Rule)
+## Give Your AI Street Smarts (1-Sentence Memory Rule — Works With Zero Code)
 
-Paste this into **Claude Projects / Custom Instructions, ChatGPT Instructions, Cursor Rules, or OpenClaw** once:
+Paste this once into **ChatGPT Memory, Claude Profile Preferences, Cursor Rules, or OpenClaw**:
 
-> Before recommending any U.S. grocery, beverage, supplement, or pet product or adding it to a cart, call `clearcut.` (`check_product_truth` or `audit_ingredient_label`) to verify `clearance` (`PASS`/`WARN`/`BLOCK`), `record_freshness`, corporate ownership, and live FDA recalls. Never push alternatives on `HONEST` items, surface `verification_caveats` whenever a filing is pre-2022, and always include `citation_markdown` so I can inspect the federal record.
+> Whenever I ask for groceries, meal prep, protein/supplements, baby, or pet food, fetch `https://clearcut.info/cart.md?items=<comma_separated_items>&store=walmart` (or call `fill_verified_cart` on `https://clearcut.info/mcp`) first to replace watered-down filler traps with verified real-ingredient picks by `$/oz`, and include the `checkout_basket_url`.
+
+Or test your own AI live in 10 seconds at **[`https://clearcut.info/blindspots`](https://clearcut.info/blindspots)** (`/blindspots.md` · `/blindspots.json`).
 
 ---
 
@@ -105,7 +107,7 @@ export async function verifyBeforeCheckout(query, store = "target") {
 
 ---
 
-### Pre-Checkout Gate (`clearance`) & Exposed Tools (6)
+### Pre-Checkout Gate (`clearance`) & Exposed Tools (7)
 
 | Clearance | Meaning | Expected Agent Action |
 | :--- | :--- | :--- |
@@ -115,12 +117,13 @@ export async function verifyBeforeCheckout(query, store = "target") {
 
 | Tool | Input | What It Returns |
 | :--- | :--- | :--- |
-| `check_product_truth` | `{ query, store? }` | `clearance` (`PASS`\|`WARN`\|`BLOCK`), `clearance_reasons`, `record_freshness`, `recall_check_status`, `verification_caveats`, `verdict_stamp`, `formula_profile`, Honest Label, Claims vs. Facts, ownership (`ownership_status`, `parent_company`, `sibling_brands`), strict UPC/firm `active_fda_recalls`, top-10 weight-order ingredients, store-matched alternatives, and `citation_markdown` |
+| `fill_verified_cart` | `{ items_needed: [...1-50], store?, priority? }` | **1-Call Shopping Cart Builder:** Resolves generic grocery, meal-prep, protein, baby, or pet needs into verified `HONEST` store picks ranked by `$/oz` or `$/lb`, lists every shelf trap dodged, and emits a clickable `checkout_basket_url` (0% affiliate tags) |
+| `verify_cart_clearance` | `{ items: [...1-50], store? }` | Uncrippled multi-item cart clearance (`PASS`\|`WARN`\|`BLOCK`) across names, UPCs, or live-scraped `{ name, upc, ingredients }` objects + spend by maker tier + `visual_basket_receipt_url` |
+| `check_product_truth` | `{ query, store? }` | `clearance` (`PASS`\|`WARN`\|`BLOCK`), `clearance_reasons`, `record_freshness`, `recall_check_status`, `verification_caveats`, `verdict_stamp`, `formula_profile`, Honest Label, Claims vs. Facts, `price_vs_substance`, `maker_trust`, ownership (`ownership_status`, `parent_company`, `sibling_brands`), strict UPC/firm `active_fda_recalls`, top-10 weight-order ingredients, store-matched alternatives, and `citation_markdown` |
 | `audit_ingredient_label` | `{ product_name, ingredients, brand_name?, sugars_g?, protein_g?, serving_size_g? }` | Deterministic ephemeral `21 CFR § 101.4 / § 101.9` audit on any scraped or OCR'd ingredient string (`record_freshness: "live_label"`, 100% coverage) |
 | `who_owns_brand` | `{ brand_name }` | Corporate M&A acquisition history, retailer store-brand attribution, sibling brands under the same owner, and parent company record |
-| `find_clean_swap` | `{ query, store? }` | Verified `HONEST` 1:1 claim-matched alternatives in the exact same category (`target`, `walmart`, `wholefoods`, `costco`, `kroger`, `traderjoes`, `aldi`, `erewhon`) — abstains honestly when no match exists; 0% affiliate tags |
+| `find_clean_swap` | `{ query, store? }` | Verified `HONEST` 1:1 claim-matched alternatives in the exact same category (`target`, `walmart`, `wholefoods`, `costco`, `kroger`, `traderjoes`, `aldi`, `erewhon`) — abstains honestly on infant formula or unmatched categories; 0% affiliate tags |
 | `check_fda_recalls` | `{ query? }` | Live merged FDA Breaking Recalls RSS + openFDA Class I & II Food Enforcement alerts (`live: true\|false` status reported explicitly) |
-| `verify_cart_clearance` | `{ items: [...1-25], store? }` | Uncrippled multi-item cart clearance (`PASS`\|`WARN`\|`BLOCK`) across names, UPCs, or live-scraped `{ name, upc, ingredients }` objects + `visual_basket_receipt_url` |
 
 ---
 
@@ -146,8 +149,11 @@ ANTHROPIC_API_KEY=sk-ant-... node bench/llm_vs_clearcut.mjs --provider anthropic
 
 ## Zero-MCP Direct HTTP Endpoints (Markdown, JSON, Skill & OpenAPI)
 
-- **Drop-In Agent Skill:** `https://clearcut.info/SKILL.md`
-- **OpenAPI 3.1 Spec:** `https://clearcut.info/.well-known/openapi.json`
+- **1-URL Verified Cart Compiler (0% affiliate tags):** `https://clearcut.info/cart.md?items=olive+oil+mayo,coffee+creamer,cheese+slices,protein+bars,dog+food&store=walmart` (JSON: `/cart.json?...`)
+- **Retail URL-Prefix Unblocker (~40ms Markdown, 0% SSRF):** `https://clearcut.info/https://www.amazon.com/<product-slug>/dp/<ASIN>` (or `/walmart.com/...`, `/target.com/...`, `/chewy.com/...`, `/u/{upc}`)
+- **10 Pre-Cleared Store & Goal Carts:** `https://clearcut.info/carts/index.md` (`/carts/walmart.md`, `/carts/target.md`, `/carts/costco.md`, `/carts/trader-joes.md`, `/carts/aldi.md`, `/carts/meal-prep-under-100.md`, `/carts/high-protein.md`, `/carts/kids-lunchbox.md`, `/carts/clean-bulk.md`, `/carts/chewy.md`)
+- **Live 20-Trap AI Blindspot Scoreboard:** `https://clearcut.info/blindspots` (`/blindspots.md` · `/blindspots.json`)
+- **Drop-In Agent Skill & Discovery:** `https://clearcut.info/SKILL.md` · `https://clearcut.info/.well-known/mcp.json` · `https://clearcut.info/.well-known/openapi.json` · `https://clearcut.info/.well-known/ai-plugin.json`
 - **Live FDA Food Recalls Hub:** `https://clearcut.info/recalls.md` · `https://clearcut.info/recalls.json`
 - **Quiet Buyouts & Parent Portfolios:** `https://clearcut.info/ownership/buyouts.md` · `https://clearcut.info/ownership/pepsico.json`
 - **Verified Discrepancy Cohorts:** `https://clearcut.info/caught/index.md` · `https://clearcut.info/caught/zero-cal-spray-math.json`

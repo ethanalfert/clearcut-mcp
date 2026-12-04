@@ -486,7 +486,7 @@ async function callMcp(endpoint, id, name, args) {
   const t0 = performance.now();
   const res = await fetch(endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.5.2" },
+    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.5.3" },
     body: JSON.stringify({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } }),
     signal: AbortSignal.timeout(20_000),
   });
@@ -657,7 +657,7 @@ export async function runEval(opts) {
 
   return {
     benchmark: "clearcut-precheckout-eval",
-    version: "2.5.2",
+    version: "2.5.3",
     mcp_endpoint: opts.mcpUrl,
     naked_model: runLlm ? opts.model : null,
     total: SHOPPING_TRAPS.length,

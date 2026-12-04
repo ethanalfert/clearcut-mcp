@@ -1,7 +1,7 @@
 {
   "name": "clearcut-truth-oracle",
   "displayName": "clearcut. — Buyer-Side Grocery Verification Layer (MCP)",
-  "version": "2.5.2",
+  "version": "2.5.3",
   "description": "Independent pre-checkout verification across 471,605 U.S. grocery, beverage, supplement, and pet filings. Returns deterministic PASS/WARN/BLOCK clearance with explicit record_freshness & recall_check_status, 21 CFR § 101.4/§ 101.9 legal label loopholes, 2021-2026 corporate buyouts, strict live FDA recalls, and claim-matched alternatives. 0% sponsored, 0% affiliate tags.",
   "transport": {
     "type": "streamable-http",
@@ -28,6 +28,7 @@
     "who_owns_brand",
     "find_clean_swap",
     "check_fda_recalls",
-    "verify_cart_clearance"
+    "verify_cart_clearance",
+    "fill_verified_cart"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "clearcut-mcp",
-  "version": "2.5.2",
-  "description": "Pre-checkout buyer-side verification MCP over 471,605 U.S. groceries: PASS/WARN/BLOCK clearance, 21 CFR label loopholes, buyouts & live FDA recalls.",
+  "version": "2.5.3",
+  "description": "Pre-checkout grocery & pet cart builder + verification MCP (7 tools, 471k filings): fill_verified_cart, PASS/WARN/BLOCK clearance, 21 CFR loopholes, buyouts & live FDA recalls.",
   "type": "module",
   "bin": {
     "clearcut-mcp": "bin/clearcut-mcp.mjs"
