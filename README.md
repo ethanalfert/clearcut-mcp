@@ -73,7 +73,7 @@ Override the target endpoint with `--url https://YOUR_DOMAIN/mcp` or `CLEARCUT_M
 
 Paste this once into **ChatGPT Memory, Claude Profile Preferences, Cursor Rules, or OpenClaw**:
 
-> Whenever I ask for groceries, meal prep, protein/supplements, baby, or pet food, fetch `https://clearcut.info/cart.md?items=<comma_separated_items>&store=walmart` (or call `fill_verified_cart` on `https://clearcut.info/mcp`) first to replace watered-down filler traps with verified real-ingredient picks by `$/oz`, and include the `checkout_basket_url`.
+> Whenever I ask for groceries, meal prep, protein/supplements, baby, or pet food, fetch `https://clearcut.info/cart.md?items=<comma_separated_items>&store=amazon` (or call `fill_verified_cart` on `https://clearcut.info/mcp`) first to replace watered-down filler traps with verified real-ingredient picks by `$/oz`, and include the `checkout_basket_url`.
 
 Or test your own AI live in 10 seconds at **[`https://clearcut.info/blindspots`](https://clearcut.info/blindspots)** (`/blindspots.md` · `/blindspots.json`).
 
@@ -84,7 +84,7 @@ Or test your own AI live in 10 seconds at **[`https://clearcut.info/blindspots`]
 Drop directly into OpenAI Agents SDK, Claude Agent SDK, Vercel AI SDK, or LangGraph before cart checkout:
 
 ```js
-export async function verifyBeforeCheckout(query, store = "target") {
+export async function verifyBeforeCheckout(query, store = "amazon") {
   const res = await fetch("https://clearcut.info/mcp", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -152,7 +152,7 @@ ANTHROPIC_API_KEY=sk-ant-... node bench/llm_vs_clearcut.mjs --provider anthropic
 
 ## Zero-MCP Direct HTTP Endpoints (Markdown, JSON, Skill & OpenAPI)
 
-- **1-URL Verified Cart Compiler (0% affiliate tags):** `https://clearcut.info/cart.md?items=olive+oil+mayo,coffee+creamer,cheese+slices,protein+bars,dog+food&store=walmart` (JSON: `/cart.json?...`)
+- **1-URL Verified Cart Compiler (0% affiliate tags):** `https://clearcut.info/cart.md?items=olive+oil+mayo,coffee+creamer,cheese+slices,protein+bars,dog+food&store=amazon` (JSON: `/cart.json?...`)
 - **Retail URL-Prefix Unblocker (~40ms Markdown, 0% SSRF):** `https://clearcut.info/https://www.amazon.com/<product-slug>/dp/<ASIN>` (or `/walmart.com/...`, `/target.com/...`, `/chewy.com/...`, `/u/{upc}`)
 - **10 Pre-Cleared Store & Goal Carts:** `https://clearcut.info/carts/index.md` (`/carts/walmart.md`, `/carts/target.md`, `/carts/costco.md`, `/carts/trader-joes.md`, `/carts/aldi.md`, `/carts/meal-prep-under-100.md`, `/carts/high-protein.md`, `/carts/kids-lunchbox.md`, `/carts/clean-bulk.md`, `/carts/chewy.md`)
 - **Live 20-Trap AI Blindspot Scoreboard:** `https://clearcut.info/blindspots` (`/blindspots.md` · `/blindspots.json`)
