@@ -33,8 +33,11 @@ Cheap ingredient substitutions generate the gross margin that buys eye-level and
 
 ## Option A — Remote Streamable HTTP (Recommended, Zero Install)
 
+[![clearcut-mcp MCP server](https://glama.ai/mcp/servers/ethanalfert/clearcut-mcp/badges/score.svg)](https://glama.ai/mcp/servers/ethanalfert/clearcut-mcp)
+
 - **Endpoint:** `https://clearcut.info/mcp`
 - **Transport:** Streamable HTTP (`JSON-RPC 2.0`)
+- **Glama Directory & Inspector:** Browse all 7 tools, check the quality score, or test live via [Glama MCP Server (`ethanalfert/clearcut-mcp`)](https://glama.ai/mcp/servers/ethanalfert/clearcut-mcp) and [Glama Remote Connector](https://glama.ai/mcp/connectors/io.github.ethanalfert/clearcut-mcp)
 - **Discovery:** `GET /mcp` · `GET /llms.txt` · `GET /SKILL.md` · `GET /.well-known/openapi.json` · `GET /.well-known/agent.json`
 
 ```json
