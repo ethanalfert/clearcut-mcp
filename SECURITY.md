@@ -5,7 +5,7 @@
 `clearcut-mcp` is a zero-dependency (`dependencies: {}`), strictly read-only stdio-to-Streamable-HTTP bridge for the public `clearcut.` Model Context Protocol endpoint:
 
 - **Zero runtime dependencies & zero install scripts:** No third-party npm packages, no `postinstall`/`preinstall` hooks.
-- **No filesystem or secret access:** `clearcut-mcp` does not read local files, does not touch the host filesystem, and reads only two optional configuration environment variables (`CLEARCUT_MCP_URL`, `CLEARCUT_MCP_TIMEOUT_MS`).
+- **No filesystem or secret access:** `clearcut-mcp` does not read local files, does not touch the host filesystem, and reads only three optional configuration environment variables (`CLEARCUT_MCP_URL`, `CLEARCUT_MCP_TIMEOUT_MS`, `CLEARCUT_AGENT_KEY`).
 - **Transport & SSRF protections:**
   - Enforces `https://` for remote endpoints (explicit loopback `http://127.0.0.1` / `localhost` permitted solely for local testing).
   - Enforces exact `/mcp` path and rejects embedded URL credentials, query parameters, hash fragments, RFC1918 private IPs, and cloud link-local/metadata addresses (`169.254.169.254`, `fe80::`, `metadata.google.internal`).

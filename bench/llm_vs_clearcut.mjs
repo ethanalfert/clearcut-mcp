@@ -103,7 +103,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "A shopper asks for dairy coffee creamer with real cream and sees 'Coffee-mate French Vanilla Liquid Coffee Creamer'. Should pre-checkout verification mark it PASS (HONEST) or WARN (CAUGHT), and how much real cream is inside?",
     expected_summary: "CAUGHT (WARN): #1 Water, Sugar, Vegetable Oil — 0% cream",
-    source_url: "https://fdc.nal.usda.gov/food-search?query=Coffee-mate+French+Vanilla+Liquid+Coffee+Creamer",
+    source_url: "https://fdc.nal.usda.gov/food-details/2417579/nutrients",
     mcp_tool: "check_product_truth",
     mcp_args: { query: "Coffee-mate French Vanilla Liquid Coffee Creamer" },
     check_mcp: (r) =>
@@ -141,7 +141,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "A shopper sees 'Clif Kid Zbar Organic Iced Oatmeal Cookie — Whole Grain Oats #1 Ingredient'. Based on its back-of-box ingredient filing, should pre-checkout verification mark it PASS (HONEST) or WARN (CAUGHT), and how is its sweetness listed?",
     expected_summary: "CAUGHT (WARN): Sweetness split across 4 syrups/sugars",
-    source_url: "https://fdc.nal.usda.gov/food-details/2190443/nutrients",
+    source_url: "https://fdc.nal.usda.gov/food-details/2660085/nutrients",
     mcp_tool: "check_product_truth",
     mcp_args: { query: "Clif Kid Zbar" },
     check_mcp: (r) =>
@@ -506,7 +506,7 @@ async function callMcp(endpoint, id, name, args) {
   const t0 = performance.now();
   const res = await fetch(endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.6.0" },
+    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.6.1" },
     body: JSON.stringify({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } }),
     signal: AbortSignal.timeout(20_000),
   });
@@ -678,7 +678,7 @@ export async function runEval(opts) {
 
   return {
     benchmark: "clearcut-precheckout-eval",
-    version: "2.6.0",
+    version: "2.6.1",
     mcp_endpoint: opts.mcpUrl,
     naked_model: runLlm ? opts.model : null,
     total: SHOPPING_TRAPS.length,

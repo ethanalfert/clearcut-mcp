@@ -1,7 +1,7 @@
 # `clearcut.` — Buyer-Side Grocery Verification Layer (MCP Server)
 
 **To an AI shopping agent, a retail product listing is seller-written ad copy — and retailers make ~$60B/yr selling top shelf rank.**  
-`clearcut.` is the independent pre-checkout verification layer across **471,605 U.S. federal grocery, beverage, supplement, and pet filings** (`~80ms`, `0%` brand sponsorships, `0%` affiliate tags on MCP/APIs, zero diet preaching).
+`clearcut.` is the independent pre-checkout verification layer across **471,679 U.S. federal grocery, beverage, supplement, and pet filings** (`clearcut-eval-v1`: `115/120 (95.8%)`, `p50 24.45ms / p95 26.13ms` local edge CI, `0%` brand sponsorships, `0%` affiliate tags on MCP/APIs, zero diet preaching).
 
 Every check compares the **front-of-box ad** against the **back-of-box mandatory legal admission** — emitting a deterministic pre-checkout gate (`clearance`: **`PASS` | `WARN` | `BLOCK`**) with explicit epistemic honesty (`record_freshness`, `recall_check_status`, `verification_caveats` so a stale federal filing or unreachable recall feed is never disguised as verified certainty):
 
@@ -52,7 +52,7 @@ Cheap ingredient substitutions generate the gross margin that buys eye-level and
 
 ## Option B — Local `npx` stdio Proxy (Claude Desktop, Cursor, Official MCP Registry, Glama, PulseMCP)
 
-Zero runtime dependencies (`node >= 18`). Hardened read-only JSON-RPC 2.0 stdio bridge (`SECURITY.md`):
+Zero runtime dependencies (`node >= 20`). Hardened read-only JSON-RPC 2.0 stdio bridge (`SECURITY.md`):
 
 ```json
 {
@@ -79,7 +79,7 @@ Or test your own AI live in 10 seconds at **[`https://clearcut.info/blindspots`]
 
 ---
 
-## Signed Ed25519 Receipts & 1-Line Checkout Adapters (`clearcut-mcp@2.6.0`)
+## Signed Ed25519 Receipts & 1-Line Checkout Adapters (`clearcut-mcp@2.6.1`)
 
 Every `verify_cart_clearance`, `check_product_truth`, and `POST /api/agent/cart` check emits a compact Ed25519-signed `clearance_jws` (`<= 380` chars, fits Stripe's 500-char metadata cap) verifiable offline against [`https://clearcut.info/.well-known/jwks.json`](https://clearcut.info/.well-known/jwks.json). Zero dependencies, zero install scripts:
 
@@ -147,14 +147,20 @@ export async function verifyBeforeCheckout(query, store = "amazon") {
 
 ---
 
-## Reproducible Benchmarks (`bench/`)
+## Reproducible Benchmarks (`bench/` & `clearcut-eval-v1`)
 
-1. **Live Oracle Verification (`20/20`):**
+1. **Checked-In 120-Task CI Benchmark (`clearcut-eval-v1` · 80 Public + 40 Held-Out):**
+   - **`115/120 (95.8%)`** overall accuracy · **`95.9%`** safety-weighted action match · **`0%`** anti-diet false-positive rate · **`100%`** FDA recall TP / **`0%`** recall FP · **`p50 24.45ms / p95 26.13ms`** local edge CI (`$0` LLM inference cost).
+```bash
+node deploy/eval/run_eval.mjs --system clearcut_mcp --split public --local-edge
+```
+
+2. **Live Oracle Smoke Verification (`20/20`):**
 ```bash
 node bench/clearcut_bench.mjs
 ```
 
-2. **Naked Frontier LLM vs. `clearcut.` Pre-Checkout Shopping-Trap Eval (20 Traps):**
+3. **Naked Frontier LLM vs. `clearcut.` 20-Trap Smoke Bench (`llm_vs_clearcut.mjs`):**
 Tests legal FDA loopholes (incl. oil-neutral PAM Canola *and* Chosen Foods Pure Avocado Oil Spray), 2024–2026 buyouts, live back-label math, anti-wellness false-positive restraint (M&M's, Doritos, Mott's, Cajun Crab Dip must stay `HONEST`/`PASS`), and live FDA recalls:
 ```bash
 # Verify clearcut. MCP only (no API key needed):
@@ -177,7 +183,7 @@ ANTHROPIC_API_KEY=sk-ant-... node bench/llm_vs_clearcut.mjs --provider anthropic
 - **Live FDA Food Recalls Hub:** `https://clearcut.info/recalls.md` · `https://clearcut.info/recalls.json`
 - **Quiet Buyouts & Parent Portfolios:** `https://clearcut.info/ownership/buyouts.md` · `https://clearcut.info/ownership/pepsico.json`
 - **Verified Discrepancy Cohorts:** `https://clearcut.info/caught/index.md` · `https://clearcut.info/caught/zero-cal-spray-math.json`
-- **Any Product Dossier:** `https://clearcut.info/item/clif-kid-zbar--fdc_2190443.md` (or `.json`, or `Accept: text/markdown`)
+- **Any Product Dossier:** `https://clearcut.info/item/kraft-mayo-with-olive-oil--fdc_2675960.md` (or `.json`, or `Accept: text/markdown`)
 
 ## Partner API Keys (`POST /api/agent/cart`) & Verified Brand Record Updates
 

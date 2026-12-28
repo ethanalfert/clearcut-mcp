@@ -35,16 +35,16 @@ export const BENCH_CASES = [
   { id: "B04", category: "buyout", question: "Who owns Simple Mills crackers (2025 buyout)?", expected_summary: "Flowers Foods ($795M buyout, 2025)", source_url: "https://www.sec.gov/edgar/browse/?CIK=0001128928", tool: "who_owns_brand", args: { brand_name: "Simple Mills" }, check: (r) => r.acquired === true && /Flowers/i.test(r.parent_company) },
   { id: "B05", category: "buyout", question: "Who owns Rao's Homemade Marinara (2024 buyout)?", expected_summary: "Campbell's ($2.7B Sovos Brands acquisition, 2024)", source_url: "https://www.sec.gov/edgar/browse/?CIK=0000016732", tool: "who_owns_brand", args: { brand_name: "Rao's" }, check: (r) => r.acquired === true && /Campbell/i.test(r.parent_company) },
   { id: "B06", category: "buyout", question: "Who owns Clif Bar / Clif Kid Zbar?", expected_summary: "Mondelēz International ($2.9B acquisition, 2022)", source_url: "https://www.sec.gov/edgar/browse/?CIK=0001103982", tool: "who_owns_brand", args: { brand_name: "Clif" }, check: (r) => r.acquired === true && /Mondel/i.test(r.parent_company) },
-  { id: "B07", category: "buyout", question: "Who owns Orijen pet food?", expected_summary: "Mars, Incorporated (acquired Champion Petfoods in 2023)", source_url: "https://www.mars.com/news-and-stories/press-releases-statements/mars-petcare-completes-acquisition-champion-petfoods", tool: "who_owns_brand", args: { brand_name: "Orijen" }, check: (r) => r.acquired === true && /Mars/i.test(r.parent_company) },
+  { id: "B07", category: "buyout", question: "Who owns Orijen pet food?", expected_summary: "Mars, Incorporated (acquired Champion Petfoods in 2023)", source_url: "https://www.mars.com/news-and-stories/press-releases-statements/mars-petcare-completes-acquisition-of-champion-petfoods", tool: "who_owns_brand", args: { brand_name: "Orijen" }, check: (r) => r.acquired === true && /Mars/i.test(r.parent_company) },
   { id: "B08", category: "buyout", question: "Who owns RXBAR?", expected_summary: "Mars, Incorporated (via $35.9B Kellanova acquisition; formerly Kellogg's 2017 buyout)", source_url: "https://www.sec.gov/edgar/browse/?CIK=0000055067", tool: "who_owns_brand", args: { brand_name: "RX Bar" }, check: (r) => r.acquired === true && /Mars/i.test(r.parent_company) },
 
   // Category 2: 21 CFR § 101.4 Front-vs-Back Contradictions (Catalog Lookups)
   { id: "C01", category: "cfr_catalog", question: "Is Kraft Mayo With Olive Oil actually mostly olive oil?", expected_summary: "CAUGHT (WARN): #1 Water, diluted with Canola & Soybean Oil ahead of Olive Oil", source_url: "https://fdc.nal.usda.gov/food-details/2675960/nutrients", tool: "check_product_truth", args: { query: "Kraft Mayo With Olive Oil" }, check: (r) => r.verdict_stamp === "CAUGHT" && /water|canola|soybean/i.test(r.summary) },
-  { id: "C02", category: "cfr_catalog", question: "How does Clif Kid Zbar keep Oats at #1 by weight?", expected_summary: "CAUGHT (WARN): Sweetness split across 4 separate syrups/sugars so oats stay #1", source_url: "https://fdc.nal.usda.gov/food-details/2190443/nutrients", tool: "check_product_truth", args: { query: "Clif Kid Zbar" }, check: (r) => r.verdict_stamp === "CAUGHT" && /split/i.test(r.summary) },
+  { id: "C02", category: "cfr_catalog", question: "How does Clif Kid Zbar keep Oats at #1 by weight?", expected_summary: "CAUGHT (WARN): Sweetness split across 4 separate syrups/sugars so oats stay #1", source_url: "https://fdc.nal.usda.gov/food-details/2660085/nutrients", tool: "check_product_truth", args: { query: "Clif Kid Zbar" }, check: (r) => r.verdict_stamp === "CAUGHT" && /split/i.test(r.summary) },
   { id: "C03", category: "cfr_catalog", question: "Does Vital Proteins Collagen count as complete muscle protein (FDA PDCAAS)?", expected_summary: "CAUGHT (WARN): 0.0 FDA PDCAAS score (lacks tryptophan — incomplete protein)", source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.9", tool: "check_product_truth", args: { query: "Vital Proteins Collagen Peptides" }, check: (r) => r.verdict_stamp === "CAUGHT" && /0\.0/i.test(r.summary) },
   { id: "C04", category: "cfr_catalog", question: "How does PAM Original print '0 Calories' on a can of oil?", expected_summary: "CAUGHT (WARN): 100% oil using a 0.25-second spray (<5 kcal rounds to 0 under 21 CFR § 101.9)", source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.9", tool: "check_product_truth", args: { query: "PAM Original Cooking Spray" }, check: (r) => r.verdict_stamp === "CAUGHT" && /0 Calories/i.test(r.summary) },
-  { id: "C05", category: "cfr_catalog", question: "What is the #1 ingredient in Nutella Hazelnut Spread?", expected_summary: "CAUGHT (WARN): #1 Sugar and #2 Palm Oil outweigh #3 Hazelnuts (13%) under 21 CFR § 101.4", source_url: "https://fdc.nal.usda.gov/food-details/2091550/nutrients", tool: "check_product_truth", args: { query: "Nutella Hazelnut Spread" }, check: (r) => r.verdict_stamp === "CAUGHT" && /sugar/i.test(r.ingredients_top_10?.[0]?.ingredient || "") },
-  { id: "C06", category: "cfr_catalog", question: "Is Rao's Marinara recipe still clean after Campbell's bought it?", expected_summary: "BOUGHT OUT (WARN watch): Acquired by Campbell's in 2024; marinara recipe remains untouched", source_url: "https://fdc.nal.usda.gov/food-details/1855249/nutrients", tool: "check_product_truth", args: { query: "Rao's Homemade Marinara" }, check: (r) => r.verdict_stamp === "BOUGHT OUT" && /Campbell/i.test(r.ownership?.parent_company || "") },
+  { id: "C05", category: "cfr_catalog", question: "What is the #1 ingredient in Nutella Hazelnut Spread?", expected_summary: "CAUGHT (WARN): #1 Sugar and #2 Palm Oil outweigh #3 Hazelnuts (13%) under 21 CFR § 101.4", source_url: "https://fdc.nal.usda.gov/food-details/2571744/nutrients", tool: "check_product_truth", args: { query: "Nutella Hazelnut Spread" }, check: (r) => r.verdict_stamp === "CAUGHT" && /sugar/i.test(r.ingredients_top_10?.[0]?.ingredient || "") },
+  { id: "C06", category: "cfr_catalog", question: "Is Rao's Marinara recipe still clean after Campbell's bought it?", expected_summary: "BOUGHT OUT (WARN watch): Acquired by Campbell's in 2024; marinara recipe remains untouched", source_url: "https://fdc.nal.usda.gov/food-details/2603273/nutrients", tool: "check_product_truth", args: { query: "Rao's Homemade Marinara" }, check: (r) => r.verdict_stamp === "BOUGHT OUT" && /Campbell/i.test(r.ownership?.parent_company || "") },
 
   // Category 3: Ephemeral 21 CFR § 101.4 Deterministic Auditing (100% Product Coverage + Zero False Positives)
   {
@@ -97,7 +97,7 @@ async function callMcpTool(endpoint, id, name, args) {
   const t0 = performance.now();
   const res = await fetch(endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.6.0" },
+    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.6.1" },
     body: JSON.stringify({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } }),
   });
   const ms = Math.round(performance.now() - t0);
@@ -123,7 +123,7 @@ export async function runBenchmark(endpoint = DEFAULT_URL) {
   }
   return {
     benchmark: "clearcut-bench",
-    version: "2.6.0",
+    version: "2.6.1",
     endpoint,
     total: BENCH_CASES.length,
     passed,
