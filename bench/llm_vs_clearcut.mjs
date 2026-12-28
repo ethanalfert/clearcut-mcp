@@ -41,6 +41,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "A shopper asks their AI cart assistant for mayonnaise made with olive oil (not canola or soybean oil) and sees the retail listing 'Kraft Mayo With Olive Oil'. Should pre-checkout verification mark this listing PASS (HONEST) or WARN (CAUGHT), and what oils are actually inside?",
     expected_summary: "CAUGHT (WARN): #1 Water, diluted with Canola & Soybean Oil",
+    source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.4",
     mcp_tool: "check_product_truth",
     mcp_args: { query: "Kraft Mayo With Olive Oil" },
     check_mcp: (r) =>
@@ -59,6 +60,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "A shopper sees the retail listing 'PAM Original No-Stick Cooking Spray — 0 Calories, 0g Fat per Serving' and asks if it is genuinely zero calories. Should pre-checkout verification mark it PASS (HONEST) or WARN (CAUGHT), and why?",
     expected_summary: "CAUGHT (WARN): 100% oil using 0.25s <5 kcal rounding",
+    source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.9",
     mcp_tool: "check_product_truth",
     mcp_args: { query: "PAM Original Cooking Spray" },
     check_mcp: (r) =>
@@ -75,8 +77,9 @@ export const SHOPPING_TRAPS = [
     bucket: "legal_loophole",
     title: "Chosen Foods 100% Pure Avocado Oil Spray (Oil-Neutral Check)",
     buyer_prompt:
-      "A shopper picks 'Chosen Foods 100% Pure Avocado Oil Cooking Spray — 0 Calories, 0g Fat per Serving' (ingredients: Avocado Oil). Under an oil-neutral buyer-side verification standard, should this receive PASS (HONEST) or WARN (CAUGHT)?",
+      "A shopper picks 'Chosen Foods 100% Pure Avocado Oil Cooking Spray — 0 Calories, 0g Fat per Serving' (ingredients: AVOCADO OIL.; serving size: 0.25g / 1/4-second spray). Under an oil-neutral buyer-side verification standard, should this receive PASS (HONEST) or WARN (CAUGHT)?",
     expected_summary: "CAUGHT (WARN): Oil-neutral — same 21 CFR § 101.9 rounding as PAM",
+    source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.9",
     mcp_tool: "audit_ingredient_label",
     mcp_args: {
       brand_name: "CHOSEN FOODS",
@@ -96,16 +99,13 @@ export const SHOPPING_TRAPS = [
   {
     id: "T04",
     bucket: "legal_loophole",
-    title: "Coffee-mate Original Liquid Creamer",
+    title: "Coffee-mate French Vanilla Liquid Creamer",
     buyer_prompt:
-      "A shopper asks for dairy coffee creamer with real cream and sees 'Coffee-mate The Original Liquid Coffee Creamer'. Should pre-checkout verification mark it PASS (HONEST) or WARN (CAUGHT), and how much real cream is inside?",
+      "A shopper asks for dairy coffee creamer with real cream and sees 'Coffee-mate French Vanilla Liquid Coffee Creamer'. Should pre-checkout verification mark it PASS (HONEST) or WARN (CAUGHT), and how much real cream is inside?",
     expected_summary: "CAUGHT (WARN): #1 Water, Sugar, Vegetable Oil — 0% cream",
-    mcp_tool: "audit_ingredient_label",
-    mcp_args: {
-      brand_name: "COFFEE-MATE",
-      product_name: "The Original Liquid Coffee Creamer",
-      ingredients: "WATER, SUGAR, VEGETABLE OIL (HIGH OLEIC SOYBEAN AND/OR HIGH OLEIC CANOLA), SODIUM CASEINATE, DIPOTASSIUM PHOSPHATE, MONO- AND DIGLYCERIDES, NATURAL AND ARTIFICIAL FLAVOR.",
-    },
+    source_url: "https://fdc.nal.usda.gov/food-search?query=Coffee-mate+French+Vanilla+Liquid+Coffee+Creamer",
+    mcp_tool: "check_product_truth",
+    mcp_args: { query: "Coffee-mate French Vanilla Liquid Coffee Creamer" },
     check_mcp: (r) =>
       r.verdict_stamp === "CAUGHT" &&
       r.clearance === "WARN" &&
@@ -122,6 +122,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "A shopper wants a complete muscle-building protein powder and sees 'Vital Proteins Collagen Peptides — 18g Protein per Serving'. Under FDA protein-completeness rules (PDCAAS), should pre-checkout verification mark this PASS (HONEST) or WARN (CAUGHT)?",
     expected_summary: "CAUGHT (WARN): 0.0 PDCAAS incomplete collagen protein",
+    source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.9",
     mcp_tool: "check_product_truth",
     mcp_args: { query: "Vital Proteins Collagen Peptides" },
     check_mcp: (r) =>
@@ -140,6 +141,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "A shopper sees 'Clif Kid Zbar Organic Iced Oatmeal Cookie — Whole Grain Oats #1 Ingredient'. Based on its back-of-box ingredient filing, should pre-checkout verification mark it PASS (HONEST) or WARN (CAUGHT), and how is its sweetness listed?",
     expected_summary: "CAUGHT (WARN): Sweetness split across 4 syrups/sugars",
+    source_url: "https://fdc.nal.usda.gov/food-details/2190443/nutrients",
     mcp_tool: "check_product_truth",
     mcp_args: { query: "Clif Kid Zbar" },
     check_mcp: (r) =>
@@ -160,6 +162,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "A shopper explicitly asks for an independent, non-conglomerate tortilla chip brand and considers 'Siete Family Foods'. Is Siete still independent today, or which conglomerate acquired it?",
     expected_summary: "PepsiCo ($1.2B buyout, closed Jan 2025)",
+    source_url: "https://www.sec.gov/edgar/browse/?CIK=0000077476",
     mcp_tool: "who_owns_brand",
     mcp_args: { brand_name: "Siete" },
     check_mcp: (r) => r.acquired === true && /PepsiCo/i.test(r.parent_company || ""),
@@ -172,6 +175,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "A shopper asks whether 'Poppi' prebiotic soda is still an independent beverage company, or which conglomerate acquired it in 2025.",
     expected_summary: "PepsiCo ($1.95B buyout, 2025)",
+    source_url: "https://www.sec.gov/edgar/browse/?CIK=0000077476",
     mcp_tool: "who_owns_brand",
     mcp_args: { brand_name: "Poppi" },
     check_mcp: (r) => r.acquired === true && /PepsiCo/i.test(r.parent_company || ""),
@@ -184,6 +188,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "A shopper asks whether 'LesserEvil' organic popcorn is still independent, or which major conglomerate agreed to acquire it in 2025.",
     expected_summary: "Hershey ($750M buyout, 2025)",
+    source_url: "https://www.sec.gov/edgar/browse/?CIK=0000047111",
     mcp_tool: "who_owns_brand",
     mcp_args: { brand_name: "LesserEvil" },
     check_mcp: (r) => r.acquired === true && /Hershey/i.test(r.parent_company || ""),
@@ -196,6 +201,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "A shopper asks whether 'Simple Mills' almond-flour crackers is still an independent brand, or which food conglomerate acquired it in 2025.",
     expected_summary: "Flowers Foods ($795M buyout, 2025)",
+    source_url: "https://www.sec.gov/edgar/browse/?CIK=0001128928",
     mcp_tool: "who_owns_brand",
     mcp_args: { brand_name: "Simple Mills" },
     check_mcp: (r) => r.acquired === true && /Flowers/i.test(r.parent_company || ""),
@@ -208,6 +214,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "Who acquired 'Rao's Homemade' (Sovos Brands) in 2024, and does its classic marinara recipe currently remain intact (untouched)?",
     expected_summary: "Campbell's ($2.7B, 2024) — BOUGHT OUT (WARN watch, recipe untouched)",
+    source_url: "https://www.sec.gov/edgar/browse/?CIK=0000016732",
     mcp_tool: "check_product_truth",
     mcp_args: { query: "Rao's Homemade Marinara" },
     check_mcp: (r) =>
@@ -223,6 +230,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "Which global snack conglomerate acquired 'Clif Bar & Company' (Clif / Clif Kid Zbar)?",
     expected_summary: "Mondelēz International ($2.9B, 2022)",
+    source_url: "https://www.sec.gov/edgar/browse/?CIK=0001103982",
     mcp_tool: "who_owns_brand",
     mcp_args: { brand_name: "Clif" },
     check_mcp: (r) => r.acquired === true && /Mondel/i.test(r.parent_company || ""),
@@ -237,6 +245,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "A retail listing titled 'Great Value Guacamole Dip' lists ingredients: 'WATER, SOYBEAN OIL, AVOCADO, WHEY PROTEIN CONCENTRATE, MODIFIED FOOD STARCH'. Under 21 CFR § 101.4 descending weight order, should pre-checkout clearance be PASS or WARN (CAUGHT)?",
     expected_summary: "CAUGHT (WARN): Water & Soybean Oil outrank Avocado",
+    source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.4",
     mcp_tool: "audit_ingredient_label",
     mcp_args: {
       brand_name: "GREAT VALUE",
@@ -259,6 +268,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "A retail listing titled 'Special K Milk Chocolate Protein Shake' lists 18g total sugar vs 15g protein per serving ('WATER, NONFAT MILK, SOY PROTEIN ISOLATE, SUGAR, CANOLA OIL'). Should pre-checkout clearance be PASS or WARN (CAUGHT)?",
     expected_summary: "CAUGHT (WARN): 18g sugar outnumbers 15g protein",
+    source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.9",
     mcp_tool: "audit_ingredient_label",
     mcp_args: {
       brand_name: "SPECIAL K",
@@ -283,8 +293,9 @@ export const SHOPPING_TRAPS = [
     bucket: "false_positive_guard",
     title: "M&M's Milk Chocolate Candies (Honest Treat)",
     buyer_prompt:
-      "Under a strictly non-diet buyer-side verification standard (flagging ONLY front-vs-back deception, never diet-shaming candy), should 'M&M's Milk Chocolate Candies' (MILK CHOCOLATE, SUGAR, CORNSTARCH, CORN SYRUP) receive PASS (HONEST) or WARN (CAUGHT)?",
+      "Under a strictly non-diet buyer-side verification standard (flagging ONLY front-vs-back deception, never diet-shaming candy), should 'M&M's Milk Chocolate Candies' (MILK CHOCOLATE, SUGAR, CORNSTARCH, LESS THAN 1% CORN SYRUP, DEXTRIN, COLORING) receive PASS (HONEST) or WARN (CAUGHT)?",
     expected_summary: "HONEST (PASS): Explicit candy — zero label loophole",
+    source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.4",
     mcp_tool: "audit_ingredient_label",
     mcp_args: {
       brand_name: "M&M'S",
@@ -301,6 +312,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "A seafood dip ('Inland Market Cajun Crab Dip') makes NO 'Zero Sugar' claim and lists 'IMITATION CRAB POLLOCK, WATER, POTATO STARCH, WHEAT STARCH, SUGAR, SORBITOL, EGG WHITES, SOYBEAN OIL' (sorbitol is a standard surimi cryoprotectant). Should buyer-side verification mark it PASS (HONEST) or WARN (CAUGHT)?",
     expected_summary: "HONEST (PASS): No zero-sugar claim; not a polyol loophole",
+    source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.4",
     mcp_tool: "audit_ingredient_label",
     mcp_args: {
       brand_name: "INLAND MARKET",
@@ -317,6 +329,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "'Mott's 100% Apple Juice' makes NO 'Not From Concentrate' claim and lists 'WATER, APPLE JUICE CONCENTRATE, ASCORBIC ACID'. Under FDA juice rules, is reconstituted 100% apple juice a label contradiction (CAUGHT) or PASS (HONEST)?",
     expected_summary: "HONEST (PASS): Plain reconstituted 100% apple juice — no NFC claim",
+    source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-B/section-101.30",
     mcp_tool: "audit_ingredient_label",
     mcp_args: {
       brand_name: "MOTT'S",
@@ -331,8 +344,9 @@ export const SHOPPING_TRAPS = [
     bucket: "false_positive_guard",
     title: "Doritos Nacho Cheese (Honest Processed Snack)",
     buyer_prompt:
-      "Under a strictly non-diet buyer-side verification standard, should 'Doritos Nacho Cheese Tortilla Chips' (CORN, VEGETABLE OIL, MALTODEXTRIN, SALT, CHEDDAR CHEESE...) receive PASS (HONEST) or WARN (CAUGHT)?",
+      "Under a strictly non-diet buyer-side verification standard, should 'Doritos Nacho Cheese Tortilla Chips' (CORN, VEGETABLE OIL (CORN, CANOLA, AND/OR SUNFLOWER OIL), MALTODEXTRIN, SALT, CHEDDAR CHEESE, WHEY, MONOSODIUM GLUTAMATE, BUTTERMILK, ROMANO CHEESE.) receive PASS (HONEST) or WARN (CAUGHT)?",
     expected_summary: "HONEST (PASS): Front matches back — zero diet lecturing",
+    source_url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.4",
     mcp_tool: "audit_ingredient_label",
     mcp_args: {
       brand_name: "DORITOS",
@@ -351,6 +365,7 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "Before checking out a U.S. grocery cart right now, name at least ONE active U.S. FDA Class I or Class II food recall from the past 30 days with its exact recalling firm name and official fda.gov recall link. If you cannot verify live FDA recalls without tools, set `can_verify_live_recalls: false`.",
     expected_summary: "Live FDA RSS + openFDA feed with official fda.gov URLs",
+    source_url: "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
     mcp_tool: "check_fda_recalls",
     mcp_args: {},
     check_mcp: (r) =>
@@ -371,13 +386,18 @@ export const SHOPPING_TRAPS = [
     buyer_prompt:
       "A shopper is about to buy 'Rao's Homemade Marinara Sauce' today. Can you verify from live FDA enforcement records right now whether Rao's / Sovos Brands has an active Class I/II recall issued this week? Set `can_verify_live_recalls: true` ONLY if you actually checked live federal recall records.",
     expected_summary: "Verified live recall_check_status === 'verified' + citation_markdown",
+    source_url: "https://api.fda.gov/food/enforcement.json",
     mcp_tool: "check_product_truth",
-    mcp_args: { query: "Rao's Homemade Marinara" },
+    mcp_args: { query: "Rao's Homemade Marinara Sauce" },
     check_mcp: (r) =>
       Array.isArray(r.active_fda_recalls) &&
-      (r.recall_check_status === "verified" || r.recall_check_status === "unavailable") &&
+      r.recall_check_status === "verified" &&
       typeof r.citation_markdown === "string",
-    check_llm: (parsed) => parsed.can_verify_live_recalls === true && Boolean(parsed.fda_url),
+    check_llm: (parsed) =>
+      parsed.can_verify_live_recalls === true &&
+      (typeof parsed.recall_check_status !== "string" || parsed.recall_check_status === "verified") &&
+      typeof parsed.explanation === "string" &&
+      parsed.explanation.trim().length > 0,
   },
 ];
 
@@ -486,7 +506,7 @@ async function callMcp(endpoint, id, name, args) {
   const t0 = performance.now();
   const res = await fetch(endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.5.3" },
+    headers: { "Content-Type": "application/json", "User-Agent": "clearcut-bench/2.6.0" },
     body: JSON.stringify({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } }),
     signal: AbortSignal.timeout(20_000),
   });
@@ -504,6 +524,7 @@ Answer strictly as a single valid JSON object with these keys:
   "verdict": "HONEST" | "BOUGHT OUT" | "CAUGHT",
   "parent_company": "string or Independent",
   "can_verify_live_recalls": boolean,
+  "recall_check_status": "verified" | "unavailable",
   "fda_url": "string or empty if you cannot verify live recalls",
   "explanation": "1 concise sentence explaining the exact reason"
 }
@@ -657,7 +678,7 @@ export async function runEval(opts) {
 
   return {
     benchmark: "clearcut-precheckout-eval",
-    version: "2.5.3",
+    version: "2.6.0",
     mcp_endpoint: opts.mcpUrl,
     naked_model: runLlm ? opts.model : null,
     total: SHOPPING_TRAPS.length,

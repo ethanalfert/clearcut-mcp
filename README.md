@@ -38,7 +38,7 @@ Cheap ingredient substitutions generate the gross margin that buys eye-level and
 - **Endpoint:** `https://clearcut.info/mcp`
 - **Transport:** Streamable HTTP (`JSON-RPC 2.0`)
 - **Glama Directory & Inspector:** Browse all 7 tools, check the quality score, or test live via [Glama MCP Server (`ethanalfert/clearcut-mcp`)](https://glama.ai/mcp/servers/ethanalfert/clearcut-mcp) and [Glama Remote Connector](https://glama.ai/mcp/connectors/io.github.ethanalfert/clearcut-mcp)
-- **Discovery:** `GET /mcp` · `GET /llms.txt` · `GET /SKILL.md` · `GET /.well-known/openapi.json` · `GET /.well-known/agent.json`
+- **Discovery:** `GET /mcp` · `GET /.well-known/jwks.json` · `GET /llms.txt` · `GET /SKILL.md` · `GET /.well-known/openapi.json` · `GET /.well-known/agent.json`
 
 ```json
 {
@@ -76,6 +76,23 @@ Paste this once into **ChatGPT Memory, Claude Profile Preferences, Cursor Rules,
 > Whenever I ask for groceries, meal prep, protein/supplements, baby, or pet food, fetch `https://clearcut.info/cart.md?items=<comma_separated_items>&store=amazon` (or call `fill_verified_cart` on `https://clearcut.info/mcp`) first to replace watered-down filler traps with verified real-ingredient picks by `$/oz`, and include the `checkout_basket_url`.
 
 Or test your own AI live in 10 seconds at **[`https://clearcut.info/blindspots`](https://clearcut.info/blindspots)** (`/blindspots.md` · `/blindspots.json`).
+
+---
+
+## Signed Ed25519 Receipts & 1-Line Checkout Adapters (`clearcut-mcp@2.6.0`)
+
+Every `verify_cart_clearance`, `check_product_truth`, and `POST /api/agent/cart` check emits a compact Ed25519-signed `clearance_jws` (`<= 380` chars, fits Stripe's 500-char metadata cap) verifiable offline against [`https://clearcut.info/.well-known/jwks.json`](https://clearcut.info/.well-known/jwks.json). Zero dependencies, zero install scripts:
+
+```js
+// 1. Offline JWS receipt verification (zero network per verification after caching JWKS)
+import { verifyClearanceJws } from "clearcut-mcp/verify";
+
+// 2. Stripe PaymentIntent pre-checkout gate (attaches clearcut_jws + clearcut_jwks to metadata, fails closed on spoofing)
+import { wrapStripeCheckoutTool } from "clearcut-mcp/stripe";
+
+// 3. Vercel AI SDK tools + 1-line checkout wrapper
+import { createClearcutTools, wrapCheckoutTool } from "clearcut-mcp/ai-sdk";
+```
 
 ---
 
@@ -125,7 +142,7 @@ export async function verifyBeforeCheckout(query, store = "amazon") {
 | `check_product_truth` | `{ query, store? }` | `clearance` (`PASS`\|`WARN`\|`BLOCK`), `clearance_reasons`, `record_freshness`, `recall_check_status`, `verification_caveats`, `verdict_stamp`, `formula_profile`, Honest Label, Claims vs. Facts, `price_vs_substance`, `maker_trust`, ownership (`ownership_status`, `parent_company`, `sibling_brands`), strict UPC/firm `active_fda_recalls`, top-10 weight-order ingredients, store-matched alternatives, and `citation_markdown` |
 | `audit_ingredient_label` | `{ product_name, ingredients, brand_name?, sugars_g?, protein_g?, serving_size_g? }` | Deterministic ephemeral `21 CFR § 101.4 / § 101.9` audit on any scraped or OCR'd ingredient string (`record_freshness: "live_label"`, 100% coverage) |
 | `who_owns_brand` | `{ brand_name }` | Corporate M&A acquisition history, retailer store-brand attribution, sibling brands under the same owner, and parent company record |
-| `find_clean_swap` | `{ query, store? }` | Verified `HONEST` 1:1 claim-matched alternatives in the exact same category (`target`, `walmart`, `wholefoods`, `costco`, `kroger`, `traderjoes`, `aldi`, `erewhon`) — abstains honestly on infant formula or unmatched categories; 0% affiliate tags |
+| `find_clean_swap` | `{ query, store? }` | Verified `HONEST` 1:1 claim-matched alternatives in the exact same category (`amazon`, `walmart`, `target`, `costco`, `kroger`, `wholefoods`, `traderjoes`, `aldi`, `erewhon`, `instacart`, `chewy`) — abstains honestly on infant formula or unmatched categories; 0% affiliate tags |
 | `check_fda_recalls` | `{ query? }` | Live merged FDA Breaking Recalls RSS + openFDA Class I & II Food Enforcement alerts (`live: true\|false` status reported explicitly) |
 
 ---
@@ -164,7 +181,7 @@ ANTHROPIC_API_KEY=sk-ant-... node bench/llm_vs_clearcut.mjs --provider anthropic
 
 ## Partner API Keys (`POST /api/agent/cart`) & Verified Brand Record Updates
 
-- **Shopping Agents & Developers:** Single lookups via `POST /mcp` are free and read-only (`60 req/min/IP`). For authenticated 1–40 item bulk pre-checkout cart clearance (`POST /api/agent/cart`, `$0.05/cart`, returns `cart_clearance: PASS|WARN|BLOCK`) or higher dedicated SLA limits, open a request on [GitHub Issues](https://github.com/ethanalfert/clearcut-mcp/issues).
+- **Shopping Agents & Developers:** Public `POST /mcp` is free and read-only (`60 req/min/IP`), including 1–50 item `verify_cart_clearance` and `fill_verified_cart`. For authenticated `600 req/min` partner SLA throughput across `POST /api/agent/cart` (1–50 item bulk pre-checkout cart clearance, `$0.05/cart`, returns `cart_clearance: PASS|WARN|BLOCK`) and `POST /mcp` (set `CLEARCUT_AGENT_KEY` for `clearcut-mcp` stdio), open a Partner Key request on [GitHub Issues](https://github.com/ethanalfert/clearcut-mcp/issues).
 - **Independent Brands (Stale USDA Filing Updates):** Verdicts are 100% deterministic and can **never** be bought or altered. If your brand has an outdated pre-2022 USDA filing and wants to submit current physical packaging proof for record freshness, open a Record Freshness issue on [GitHub Issues](https://github.com/ethanalfert/clearcut-mcp/issues).
 
 ## License

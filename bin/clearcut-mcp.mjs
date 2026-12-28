@@ -21,7 +21,7 @@
 
 import readline from "node:readline";
 
-const VERSION = "2.5.3";
+const VERSION = "2.6.0";
 const DEFAULT_ENDPOINT = "https://clearcut.info/mcp";
 const MAX_REQUEST_BYTES = 16_384;
 const MAX_RESPONSE_BYTES = 1_048_576;
@@ -35,6 +35,7 @@ const ALLOWED_METHODS = new Set([
   "prompts/list",
   "prompts/get",
   "resources/list",
+  "resources/templates/list",
   "resources/read",
 ]);
 
@@ -66,6 +67,7 @@ function parseArgs(argv) {
           "Environment:",
           `  CLEARCUT_MCP_URL         Remote /mcp endpoint (default: ${DEFAULT_ENDPOINT})`,
           "  CLEARCUT_MCP_TIMEOUT_MS  Per-request HTTP timeout in ms (1000-30000, default: 15000)",
+          "  CLEARCUT_AGENT_KEY       Optional partner API key (>=16 chars) forwarded as X-Clearcut-Agent-Key (600 req/min SLA)",
         ].join("\n") + "\n"
       );
       process.exit(0);
@@ -169,6 +171,11 @@ async function readBoundedText(res, maxBytes) {
 
 let SESSION_CLIENT_HEADER = "";
 
+function resolveAgentKeyHeader() {
+  const raw = String(process.env.CLEARCUT_AGENT_KEY || "").replace(/[\r\n\x00-\x1f\x7f]/g, "").trim();
+  return raw.length >= 16 ? raw : "";
+}
+
 function sanitizeClientHeader(clientInfo) {
   if (!clientInfo || typeof clientInfo !== "object" || !clientInfo.name) return "";
   const name = sanitizeLog(clientInfo.name, 40).replace(/[^a-zA-Z0-9_.\- ]/g, "").trim();
@@ -219,6 +226,10 @@ async function forwardMessage(endpoint, timeoutMs, rawLine) {
     };
     if (SESSION_CLIENT_HEADER) {
       headers["X-Clearcut-Client"] = SESSION_CLIENT_HEADER;
+    }
+    const agentKey = resolveAgentKeyHeader();
+    if (agentKey) {
+      headers["X-Clearcut-Agent-Key"] = agentKey;
     }
     const res = await fetch(endpoint, {
       method: "POST",

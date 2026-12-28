@@ -1,13 +1,19 @@
 {
   "name": "clearcut-mcp",
-  "version": "2.5.3",
-  "description": "Pre-checkout grocery & pet cart builder + verification MCP (7 tools, 471k filings): fill_verified_cart, PASS/WARN/BLOCK clearance, 21 CFR loopholes, buyouts & live FDA recalls.",
+  "version": "2.6.0",
+  "description": "Pre-checkout grocery & pet verification MCP (7 tools, 471k filings): Ed25519 JWS receipts, Stripe/AI-SDK adapters, 21 CFR loopholes, buyouts & live FDA recalls.",
   "type": "module",
   "bin": {
     "clearcut-mcp": "bin/clearcut-mcp.mjs"
   },
+  "exports": {
+    "./verify": "./lib/verify.mjs",
+    "./stripe": "./lib/stripe.mjs",
+    "./ai-sdk": "./lib/ai-sdk.mjs"
+  },
   "files": [
     "bin/",
+    "lib/",
     "bench/",
     "server.json",
     "smithery.json",
