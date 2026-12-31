@@ -26,8 +26,8 @@ export async function guardCartBeforeCheckout(items, store = "amazon") {
     items: (data.items || []).map((it) => ({
       query: it.requested_query || it.name,
       state: it.verdict_5state || "UNKNOWN",
-      why: it.verdict_summary || it.note || "",
-      honest_swap: it.alternatives?.[0]?.name || null,
+      why: it.summary || it.honest_label || it.note || "",
+      honest_swap: it.verdict_5state === "CAUGHT" ? (it.store_swaps?.[0]?.name || it.clean_swaps?.[0]?.name || null) : null,
     })),
     receipt_footer: data.shareable_receipt_footer || data.visual_basket_receipt_url || "",
   };

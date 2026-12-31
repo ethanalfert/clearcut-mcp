@@ -19,7 +19,11 @@ def guard_cart_before_checkout(items, store="amazon", timeout=8):
         "method": "tools/call",
         "params": {"name": "verify_cart_clearance", "arguments": {"items": items, "store": store}},
     }).encode("utf-8")
-    req = urllib.request.Request(CLEARCUT_MCP_URL, data=body, headers={"Content-Type": "application/json"})
+    req = urllib.request.Request(
+        CLEARCUT_MCP_URL,
+        data=body,
+        headers={"Content-Type": "application/json", "User-Agent": "clearcut-checkout-guard/1.0"},
+    )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         rpc = json.loads(resp.read().decode("utf-8"))
     data = json.loads((rpc.get("result") or {}).get("content", [{}])[0].get("text", "{}"))
@@ -29,8 +33,8 @@ def guard_cart_before_checkout(items, store="amazon", timeout=8):
             {
                 "query": it.get("requested_query") or it.get("name"),
                 "state": it.get("verdict_5state") or "UNKNOWN",
-                "why": it.get("verdict_summary") or it.get("note") or "",
-                "honest_swap": (it.get("alternatives") or [{}])[0].get("name"),
+                "why": it.get("summary") or it.get("honest_label") or it.get("note") or "",
+                "honest_swap": ((it.get("store_swaps") or it.get("clean_swaps") or [{}])[0].get("name")) if it.get("verdict_5state") == "CAUGHT" else None,
             }
             for it in (data.get("items") or [])
         ],
