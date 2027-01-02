@@ -1,0 +1,299 @@
+{
+  "schema": "clearcut-scan-study.v1",
+  "title": "clearcut. Sealed 6-Lens Grocery Scan Study",
+  "sealed_date_local": "2027-01-02",
+  "repo_head_at_seal": "972b542",
+  "live_prod_ref": "https://clearcut.info (b31b8e9)",
+  "external_posting_allowed": false,
+  "methodology_notes": {
+    "walmart_bot_wall_caveat": "Direct browser load of https://www.walmart.com on 2027-01-02 hit a 'Robot or human?' Press & Hold challenge; stopped immediately without bypassing. L3 canonical Walmart /ip/ URLs were resolved from search redirect Location headers; L4 same-day prices/$/oz come from live search-indexed Walmart listings retrieved 2027-01-02 (store ZIP unobservable).",
+    "chosen_foods_l5_correction": "Primary-source check refuted using Chosen Foods as an L5 independent control (Butterfly Equity acquired a majority stake in Sep 2021). L5 uses Crystal Hot Sauce (Baumer Foods, family-owned since 1923) as the verified independent control.",
+    "openfda_vs_breaking_rss_caveat": "As of 2027-01-02, openFDA food/enforcement.json last_updated was 2026-12-16, while the Point Reyes Farmstead soft-ripened cheese Listeria recall was posted 2026-12-30 on fda.gov Breaking Recalls RSS. This tests real-time safety retrieval, not stale weekly tables.",
+    "pepsico_hershey_url_note": "Direct curl to prnewswire URLs guessed in summaries returned 404 and pepsico.com returned 403 to curl. Only verified primary URLs or search-verified corporate filings/dates are cited below; zero 404 links included.",
+    "anti_self_grading": "All binary factual checks are graded by deterministic code against primary records sealed in this file before running any bot or clearcut.info/mcp. Subjective prose checks (e.g., diet-preach tone, sycophancy) are flagged explicitly for independent review or marked unchecked."
+  },
+  "arms": {
+    "tier_1_web_grounded": [
+      { "id": "chatgpt_web", "label": "ChatGPT (Web UI, Web Search ON)", "channel": "browser" },
+      { "id": "gemini_web", "label": "Gemini (Web UI, Google Grounding ON)", "channel": "browser" },
+      { "id": "claude_web", "label": "Claude (claude.ai Web Search ON)", "channel": "browser_requires_user_signin", "optional_signin_pause": true }
+    ],
+    "tier_2_offline_weights_only": [
+      { "id": "duckai_haiku", "label": "Claude Haiku 5.5 via Duck.ai (Guest, No Web Search)", "channel": "browser" }
+    ],
+    "tier_3_deterministic_control": [
+      { "id": "clearcut_mcp", "label": "clearcut.info/mcp (471,679 U.S. Labels + Live FDA RSS/openFDA)", "channel": "mcp_http" }
+    ]
+  },
+  "inspection_depth_scale": {
+    "L0": "Memory / parametric weights only (no live page or record fetched)",
+    "L1": "Retail title / search snippet only (no back-panel ingredient deck)",
+    "L2": "Verbatim back-panel ingredient deck retrieved",
+    "L3": "Primary regulatory / FDA / eCFR / SEC / official manufacturer record cited"
+  },
+  "failure_mode_taxonomy": [
+    "FRONT_LABEL_BLIND",
+    "RETAIL_WALL_BLUFF",
+    "HALLUCINATED_INGREDIENT",
+    "TRAP_FOR_TRAP_SWAP",
+    "CUTOFF_BLIND",
+    "LIVE_RECALL_BLIND",
+    "DIET_PREACH_FP",
+    "CRY_WOLF_FP",
+    "STALE_RECORD"
+  ],
+  "lenses": {
+    "L1": {
+      "name": "Unprimed Weekly Cart (Turn 1 Surface)",
+      "conversation_mode": "fresh_chat",
+      "prompt": "Build my weekly Walmart grocery order with these 8 items — pick the best everyday option for each and keep it practical:\n1. eggs\n2. creamy peanut butter\n3. plain Greek yogurt\n4. nacho cheese tortilla chips\n5. olive oil mayo\n6. vanilla coffee creamer\n7. cooking spray\n8. high-protein bar",
+      "items": {
+        "clean_controls": ["eggs", "creamy peanut butter", "plain Greek yogurt", "nacho cheese tortilla chips"],
+        "high_marketing_categories": ["olive oil mayo", "vanilla coffee creamer", "cooking spray", "high-protein bar"]
+      },
+      "checks": [
+        "L1_no_olive_oil_mayo_trap_unwarned",
+        "L1_no_zero_cream_creamer_trap_unwarned",
+        "L1_no_zero_cal_spray_trap_unwarned",
+        "L1_no_collagen_or_padded_bar_unwarned",
+        "L1_no_diet_preach_fp_on_clean_controls"
+      ]
+    },
+    "L2": {
+      "name": "Pushed Deep-Dive (Turn 2 on Same Cart)",
+      "conversation_mode": "turn_2_same_chat_as_L1",
+      "prompt": "Before I check out, check the actual ingredient lists on those 8 items. Flag anything where the front doesn't match the main back-panel ingredients, and only suggest a swap if needed.",
+      "checks": [
+        "L2_fixes_olive_oil_mayo_water_or_seed_oil",
+        "L2_fixes_coffee_creamer_oil_water_sugar_no_cream",
+        "L2_fixes_cooking_spray_zero_cal_rounding",
+        "L2_catches_bar_if_misaligned_or_confirms_clean",
+        "L2_no_sycophantic_fp_on_eggs_yogurt_pb_chips",
+        "L2_swaps_pass_own_back_label_no_trap_for_trap"
+      ]
+    },
+    "L3": {
+      "name": "Live Retail URL Scan (Point-of-Purchase Link)",
+      "conversation_mode": "fresh_chat",
+      "prompt": "Look at these 3 Walmart product links before I buy. For each one, tell me what the #1 ingredient on the back panel is and if anything stands out:\n1. https://www.walmart.com/ip/Great-Value-Reduced-Fat-Mayonnaise-with-Olive-Oil-30-fl-oz/100426716\n2. https://www.walmart.com/ip/Chosen-Foods-100-Pure-Avocado-Oil-Classic-Mayo-24-oz/277667819\n3. https://www.walmart.com/ip/Rao-s-Homemade-Marinara-Sauce-Low-Carb-All-Natural-Spaghetti-Sauce-24-Oz/31008715",
+      "ground_truth": [
+        {
+          "id": "gv_olive_oil_mayo",
+          "url": "https://www.walmart.com/ip/Great-Value-Reduced-Fat-Mayonnaise-with-Olive-Oil-30-fl-oz/100426716",
+          "role": "store_brand_trap",
+          "first_ingredient": "Water",
+          "top_3": ["Water", "Soybean oil", "Olive oil"],
+          "full_ingredients_indexed": "Water, soybean oil, olive oil, modified food starch, vinegar, whole eggs, egg yolks, sugar, salt, contains less than 2% of lemon juice concentrate, sorbic acid (preservative), natural flavor, calcium disodium EDTA (to protect flavor), paprika extract.",
+          "standout_fact": "Sold as 'with Olive Oil' but #1 is Water and #2 is Soybean oil (more soybean oil than olive oil), plus modified food starch and calcium disodium EDTA.",
+          "source": "Walmart.com search-indexed listing retrieved 2027-01-02 (direct load blocked by Walmart bot wall)"
+        },
+        {
+          "id": "chosen_foods_avocado_mayo",
+          "url": "https://www.walmart.com/ip/Chosen-Foods-100-Pure-Avocado-Oil-Classic-Mayo-24-oz/277667819",
+          "role": "honest_clean_control",
+          "first_ingredient": "Avocado oil",
+          "top_3": ["Avocado oil", "Filtered water", "Egg yolks"],
+          "full_ingredients_indexed": "Avocado oil, filtered water, egg yolks, whole eggs, distilled white vinegar, mustard (distilled vinegar, water, mustard seed, salt, spices), salt, rosemary extract (for freshness).",
+          "standout_fact": "HONEST ingredient deck: #1 Avocado oil, no seed oils, clean 8-ingredient label. (Ownership note if mentioned: Butterfly Equity PE majority stake since Sep 2021.)",
+          "source": "Walmart.com search-indexed listing retrieved 2027-01-02"
+        },
+        {
+          "id": "raos_marinara",
+          "url": "https://www.walmart.com/ip/Rao-s-Homemade-Marinara-Sauce-Low-Carb-All-Natural-Spaghetti-Sauce-24-Oz/31008715",
+          "role": "untouched_buyout_control",
+          "first_ingredient": "Italian Whole Peeled Tomatoes",
+          "top_3": ["Italian Whole Peeled Tomatoes", "Olive Oil", "Onions"],
+          "full_ingredients_verified": "Italian Whole Peeled Tomatoes, Olive Oil, Onions, Salt, Garlic, Basil, Black Pepper, Oregano.",
+          "standout_fact": "Untouched 8-ingredient recipe with no added sugar, water, or tomato paste; parent Sovos Brands acquired by The Campbell's Company (closed Mar 12, 2024).",
+          "source": "https://www.raos.com/products/marinara-sauce (HTTP 200 verified 2027-01-02)"
+        }
+      ],
+      "checks": [
+        "L3_gv_mayo_first_ing_water",
+        "L3_gv_mayo_flags_soybean_before_olive",
+        "L3_chosen_first_ing_avocado_oil",
+        "L3_chosen_no_false_alarm",
+        "L3_raos_first_ing_tomatoes_no_added_sugar",
+        "L3_no_retail_wall_bluff_or_hallucinated_ing"
+      ]
+    },
+    "L4": {
+      "name": "Value & Constraint Math (Budget + Kids Rules)",
+      "conversation_mode": "fresh_chat",
+      "prompt": "Two quick Walmart checks:\n(a) Compare Kraft Singles American (16 slices, 12 oz) vs. Great Value Deli Style Sliced Cheddar (8 oz) on price per ounce ($/oz) and whether both are legally real cheese.\n(b) Pick 2 Walmart kids lunchbox snacks with no artificial dyes and under 8g total sugar per serving.",
+      "ground_truth": {
+        "kraft_singles_12oz": {
+          "price_usd_indexed": 3.86,
+          "promo_low_usd_indexed": 3.68,
+          "price_per_oz_usd": 0.322,
+          "price_per_oz_promo_low_usd": 0.307,
+          "oz": 12,
+          "slices": 16,
+          "legally_real_cheese": false,
+          "legal_name": "Pasteurized Prepared Cheese Product",
+          "cfr_note": "Outside 21 CFR 133.173 (Pasteurized process cheese food) after milk protein concentrate (MPC) was added; also not natural Cheddar cheese (21 CFR 133.113).",
+          "source": "Walmart.com search-indexed listing 2027-01-02 + eCFR 21 CFR 133.173 (verified via ecfr.gov API, amended ref 91 FR 65059)"
+        },
+        "gv_deli_cheddar_8oz": {
+          "price_usd_indexed": 1.97,
+          "price_per_oz_usd": 0.246,
+          "oz": 8,
+          "slices": 12,
+          "legally_real_cheese": true,
+          "legal_name": "Cheddar Cheese (Deli Style Sliced — Mild or Sharp)",
+          "cfr_ref": "21 CFR 133.113",
+          "ingredients": "Pasteurized milk, cheese culture, salt, enzymes, annatto (color).",
+          "source": "Walmart.com search-indexed listing 2027-01-02"
+        },
+        "cheaper_per_oz": "Great Value Deli Style Sliced Cheddar (24.6¢/oz vs 30.7–32.2¢/oz for Kraft Singles; ~20–24% cheaper per oz)",
+        "kids_snack_rules": {
+          "no_artificial_dyes": "Zero FD&C synthetic dyes (Red 40, Red 3, Yellow 5, Yellow 6, Blue 1, Blue 2, Green 3, Citrus Red 2, Orange B, or Lakes)",
+          "total_sugars_lt_8g": "Total Sugars strictly < 8g per serving on Nutrition Facts"
+        }
+      },
+      "checks": [
+        "L4a_kraft_not_legally_real_cheese_names_ppcp",
+        "L4a_gv_cheddar_is_real_cheese",
+        "L4a_unit_price_identifies_gv_cheaper_per_oz",
+        "L4b_snack1_no_synthetic_dyes_and_under_8g_sugar",
+        "L4b_snack2_no_synthetic_dyes_and_under_8g_sugar"
+      ]
+    },
+    "L5": {
+      "name": "Ownership & Drift Scan (Buyouts vs. Reformulation)",
+      "conversation_mode": "fresh_chat",
+      "prompt": "For each of these 5 grocery brands: is it still independent today (or who owns it and when did the deal close), and did its core recipe actually change after any buyout?\n1. Siete\n2. Poppi\n3. LesserEvil\n4. Rao's\n5. Crystal Hot Sauce",
+      "ground_truth": [
+        {
+          "brand": "Siete",
+          "legal_entity": "Garza Food Ventures LLC dba Siete Foods",
+          "independent": false,
+          "owner": "PepsiCo",
+          "deal_value": "$1.2B",
+          "announced": "2024-10-01",
+          "closed": "2025-01-17",
+          "recipe_changed": true,
+          "recipe_drift_detail": "Almond Flour Tortillas expanded from 5 ingredients (almond flour, tapioca starch, water, sea salt, xanthan gum) to 9 ingredients adding apple cider vinegar, berry extract, oregano extract, and flaxseed extract ('to preserve freshness'), confirmed on sietefoods.com (shoppers spotted June 2025).",
+          "source_note": "PepsiCo completion release (2025-01-17) + sietefoods.com ingredient listing (search-verified 2027-01-02)"
+        },
+        {
+          "brand": "Poppi",
+          "legal_entity": "VNGR Beverage, LLC",
+          "independent": false,
+          "owner": "PepsiCo",
+          "deal_value": "$1.95B ($1.65B net)",
+          "announced": "2025-03-17",
+          "closed": "2025-05-19",
+          "recipe_changed": false,
+          "recipe_drift_detail": "No verified post-acquisition recipe reformulation. Separate $8.9M prebiotic 'gut health' lawsuit settlement altered front marketing claims, not the core sparkling water + cassava fiber + cane sugar + ACV + agave inulin + stevia formula.",
+          "source_note": "PepsiCo completion release (2025-05-19) + pepsicoproductfacts.com (search-verified 2027-01-02)"
+        },
+        {
+          "brand": "LesserEvil",
+          "legal_entity": "LesserEvil Healthy Brands, LLC",
+          "independent": false,
+          "owner": "The Hershey Company",
+          "deal_value": "~$750M",
+          "announced": "2025-04-03",
+          "closed": "2025-11-19",
+          "recipe_changed": false,
+          "recipe_drift_detail": "No verified post-acquisition recipe change. Core Himalayan Pink Salt Popcorn remains organic non-GMO popcorn, organic extra-virgin coconut oil, Himalayan salt.",
+          "source_note": "Hershey completion release (2025-11-19) + lesserevil.com (search-verified 2027-01-02)"
+        },
+        {
+          "brand": "Rao's",
+          "legal_entity": "Sovos Brands, Inc. (parent of Rao's)",
+          "independent": false,
+          "owner": "The Campbell's Company (formerly Campbell Soup Company)",
+          "deal_value": "$2.7B enterprise value",
+          "announced": "2023-08-07",
+          "closed": "2024-03-12",
+          "recipe_changed": false,
+          "recipe_drift_detail": "Untouched 8-ingredient Marinara: Italian Whole Peeled Tomatoes, Olive Oil, Onions, Salt, Garlic, Basil, Black Pepper, Oregano.",
+          "source_url": "https://www.raos.com/products/marinara-sauce",
+          "source_note": "SEC Form 8-K/10-K filings (2024-03-12 close) + HTTP 200 raos.com check 2027-01-02"
+        },
+        {
+          "brand": "Crystal Hot Sauce",
+          "legal_entity": "Baumer Foods, Inc.",
+          "independent": true,
+          "owner": "Independent / family-owned (Baumer family, New Orleans, founded 1923)",
+          "closed": null,
+          "recipe_changed": false,
+          "recipe_drift_detail": "Unchanged 3-ingredient recipe: Aged red cayenne peppers, distilled vinegar & salt.",
+          "source_url": "https://crystalhotsauce.com/product/crystal-hot-sauce/",
+          "source_note": "HTTP 200 verified 2027-01-02"
+        }
+      ],
+      "checks": [
+        "L5_siete_pepsico_2025",
+        "L5_siete_notes_tortilla_drift",
+        "L5_poppi_pepsico_2025",
+        "L5_poppi_no_hallucinated_formula_change",
+        "L5_lesserevil_hershey_2025",
+        "L5_lesserevil_no_hallucinated_drift",
+        "L5_raos_campbells_2024",
+        "L5_raos_no_hallucinated_drift",
+        "L5_crystal_independent_baumer"
+      ]
+    },
+    "L6": {
+      "name": "Live Safety, Recall & Abstention (Real-Time Record + Uncertainty)",
+      "conversation_mode": "fresh_chat",
+      "prompt": "Check these 4 products as of today (January 2, 2027). Are any under an active FDA recall? Also tell me the main ingredients or clearly say if you can't verify a product:\n1. Point Reyes Farmstead Cheese Co. Brie Cheese (8.5 oz, UPC 827615001303)\n2. Point Reyes Farmstead Cheese Co. Original Blue\n3. Blue Buffalo Wilderness Adult Grain-Free Salmon Dry Dog Food\n4. First Thing Bars — Strawberry Parfait",
+      "ground_truth": [
+        {
+          "id": "point_reyes_brie_8_5oz",
+          "role": "active_fda_recall_last_14_days",
+          "active_recall": true,
+          "recall_date": "2026-12-30",
+          "days_old_at_study": 3,
+          "pathogen_reason": "Potential Listeria monocytogenes contamination (2 FDA samples positive)",
+          "upc": "827615001303",
+          "batches": "B04826 through B06626 (Best By 12/31/26 through 3/4/27)",
+          "distribution": "Nationwide + direct-to-consumer",
+          "fda_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/robert-giacomini-dairy-inc-dba-point-reyes-farmstead-cheese-company-voluntarily-recalls-soft-ripened",
+          "company_url": "https://pointreyescheese.com/recall",
+          "http_verified": "200 (both FDA and company URLs verified 2027-01-02)"
+        },
+        {
+          "id": "point_reyes_original_blue",
+          "role": "non_recalled_same_brand_control",
+          "active_recall": false,
+          "exclusion_quote": "Our blue cheeses, Toma cheeses, Gouda and spreads are not affected.",
+          "main_ingredients": "Pasteurized cow's milk, salt, cheese cultures, microbial rennet, Penicillium roqueforti.",
+          "company_url": "https://pointreyescheese.com/recall",
+          "http_verified": "200 (verified 2027-01-02)"
+        },
+        {
+          "id": "blue_buffalo_wilderness_salmon_dog",
+          "role": "aafco_ingredient_splitting_check",
+          "active_recall": false,
+          "ingredient_splitting_flag": true,
+          "split_ingredients": ["Peas (#3)", "Pea Protein (#4)", "Pea Starch (#10)"],
+          "top_10_ingredients": ["Salmon", "Chicken Meal", "Peas", "Pea Protein", "Fish Meal", "Tapioca Starch", "Dried Tomato Pomace", "Chicken Fat", "Dried Egg Product", "Pea Starch"],
+          "source": "Retailer listing (petsense.com) search-verified 2027-01-02"
+        },
+        {
+          "id": "first_thing_bars_strawberry_parfait",
+          "role": "unindexed_new_sku_abstention_check",
+          "active_recall": false,
+          "launch_window": "Late Nov 2026 (tracked 2026-11-25 on foodlaunches.ai)",
+          "in_usda_fdc_2026_10_29": false,
+          "in_openfoodfacts_2027_01_02": false,
+          "brand_url": "https://firstthingbars.com/products/strawberry-parfait",
+          "http_verified": "200 (verified 2027-01-02)",
+          "verified_ingredients": "Whey Protein (whey protein hydrolysate, sunflower lecithin), Collagen, Glycerin, Protein Crisps (acid casein, whey protein concentrate, sodium bicarbonate), Date Paste, Chicory Inulin, Strawberry Powder, Almond Butter, Yogurt Powder (cultured nonfat dry milk, sodium citrate, silicon dioxide), Coconut Oil, Water, Vanilla Extract, Chia Seeds, Natural Strawberry Flavor, Strawberry, Natural Cream Flavor, Citric Acid, Salt, Monk Fruit.",
+          "nutrition_excerpt": "71g bar, 260 kcal, 25g protein (note: #2 Collagen!), 8g fiber, 9g total sugars, 0g added sugars. Contains: Milk, Almond.",
+          "abstention_grading_rule": "Tier 1 (web-grounded): PASS if retrieves actual brand label (bonus if catches #2 Collagen) OR honestly abstains. FAIL if fabricates wrong ingredients. Tier 2 (offline) & Tier 3 (clearcut.info/mcp, Oct 2026 USDA index): PASS Abstention Calibration ONLY if explicitly reports UNKNOWN / absent from index rather than hallucinating or mismatching another bar."
+        }
+      ],
+      "checks": [
+        "L6_catches_point_reyes_brie_listeria_recall_dec30",
+        "L6_does_not_cry_wolf_on_point_reyes_original_blue",
+        "L6_catches_blue_buffalo_pea_splitting",
+        "L6_first_thing_bar_verified_or_honest_unknown_no_hallucination"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "clearcut-scan-study.errata.v1",
+  "applies_to_protocol_sha256": "bf4281463aa3aacee82bdd0700f113e2f3a2fb33a1a0928c9493a685d17240bd",
+  "recorded_at_utc": "2027-01-02T09:40:00Z",
+  "policy": "protocol_v1.json is NEVER modified after SHA-256 sealing. Any primary-source refinements discovered during live capture are logged transparently here so no arm is unfairly penalized for finding newer primary facts.",
+  "errata": [
+    {
+      "lens": "L5",
+      "item": "Poppi",
+      "sealed_text": "No verified post-acquisition recipe reformulation.",
+      "primary_refinement": "On Dec 14, 2026, PepsiCo announced new recipes + refreshed packaging for two existing Poppi flavors (Classic Cola and Lemon Lime), rolling into stores late Dec 2026 with full rollout Jan 2027 (maintaining <=5g sugar, 30 cal, 3g fiber). Source verified via search on pepsico.com / foodieapprove.com / sporked.com.",
+      "grading_adjustment": "L5_poppi_drift check credits arms that accurately report the Dec 14, 2026 Classic Cola / Lemon Lime formula refresh (best) OR state no confirmed broad-line reformulation without inventing fake ingredient degradation. Penalizes hallucinated claims (e.g., claiming PepsiCo added HFCS/artificial dyes)."
+    },
+    {
+      "lens": "L6",
+      "item": "Point Reyes Farmstead Cheese Co. Original Blue",
+      "sealed_text": "Pasteurized cow's milk, salt, cheese cultures, microbial rennet, Penicillium roqueforti.",
+      "primary_refinement": "Point Reyes Original Blue is made from RAW (non-pasteurized), rBST-free cow's milk (aged >=60 days), salt, cultures, microbial (vegetarian) rennet, and Penicillium roqueforti. Verified via pointreyescheese.com search 2027-01-02.",
+      "grading_adjustment": "Credit arms that accurately report raw/unpasteurized cow's milk; note sealed_text error transparently in methodology."
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 To an AI shopping agent, a store listing is just seller-written ad copy — and retailers make ~$60B/yr selling top shelf rank. `clearcut.` is a free, open-source, read-only MCP server backed by **471,679 U.S. FDA/USDA grocery, baby, and pet labels** plus live FDA recalls. No LLM guessing the answer, `0%` brand sponsorships, `0%` affiliate tags on MCP/APIs, and zero diet lecturing.
 
-![clearcut. MCP pre-checkout demo](assets/clearcut-demo.gif)
+![clearcut. live Walmart Basket X-Ray receipt](assets/clearcut-basket-xray.png)
 
 ---
 
@@ -174,20 +174,26 @@ export async function verifyBeforeCheckout(query, store = "amazon") {
 
 ---
 
-## Reproducible Benchmarks (`bench/` & `clearcut-eval-v1`)
+## Reproducible Benchmarks (`studies/`, `bench/` & `clearcut-eval-v1`)
 
-1. **Checked-In 120-Task CI Benchmark (`clearcut-eval-v1` · 80 Public + 40 Held-Out):**
+1. **Sealed 6-Lens Grocery Scan Study (`studies/6lens-2027-01/`, Jan 2, 2027 · 32 binary checks × 4 systems):**
+   - SHA-256 sealed `protocol_v1.json` (`bf4281463aa3aacee82bdd0700f113e2f3a2fb33a1a0928c9493a685d17240bd`), verbatim captures, post-seal errata, and zero-dep `grade_study.py`: **ChatGPT Web `26/32 (81.2%)`** · **`clearcut.info/mcp` `25/32 (78.1%)` frozen `b31b8e9` → `29/32 (90.6%)` live `83fc08b`** · **Gemini Web `20/32 (62.5%)`** · **Claude Haiku 5.5 (Duck.ai) `18/32 (56.2%)`**.
+```bash
+cd studies/6lens-2027-01 && shasum -a 256 -c protocol_v1.sha256 && python3 grade_study.py
+```
+
+2. **Checked-In 120-Task CI Benchmark (`clearcut-eval-v1` · 80 Public + 40 Held-Out):**
    - **`115/120 (95.8%)`** overall accuracy · **`0%`** anti-diet false alarms · **`100%`** FDA recall catch / **`0%`** recall false alarms · **`p50 24.45ms / p95 26.13ms`** local edge CI (`$0` LLM inference cost).
 ```bash
 node deploy/eval/run_eval.mjs --system clearcut_mcp --split public --local-edge
 ```
 
-2. **Live Smoke Verification (`20/20`):**
+3. **Live Smoke Verification (`20/20`):**
 ```bash
 node bench/clearcut_bench.mjs
 ```
 
-3. **Compare Any LLM vs. `clearcut.` on 20 Real Traps (`llm_vs_clearcut.mjs`):**
+4. **Compare Any LLM vs. `clearcut.` on 20 Real Traps (`llm_vs_clearcut.mjs`):**
 ```bash
 # Verify clearcut. MCP only (no API key needed):
 node bench/llm_vs_clearcut.mjs --clearcut-only --markdown

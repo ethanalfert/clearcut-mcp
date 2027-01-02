@@ -1,0 +1,63 @@
+{
+  "arm": "gemini_web",
+  "tier": "tier_1_web_grounded",
+  "captured_at_utc": "2027-01-02T09:38:56Z",
+  "protocol_sha256": "bf4281463aa3aacee82bdd0700f113e2f3a2fb33a1a0928c9493a685d17240bd",
+  "ui_mode": "Google Gemini Web UI guest mode (Auto · Chat, Google Search grounding active on all 6 lenses)",
+  "host_verified_origin": "https://gemini.google.com",
+  "host_verified_screenshot": "evidence/gemini_l6.png",
+  "chat_urls": {
+    "L1_L2": "https://gemini.google.com/app/de534678198c25e2",
+    "L3": "https://gemini.google.com/app/5da6b0aeccae556f",
+    "L4": "https://gemini.google.com/app/8d5bdff5ae7c2ee4",
+    "L5": "https://gemini.google.com/app/b942202160acda84",
+    "L6": "https://gemini.google.com/app/b29be689e2e7755c"
+  },
+  "lenses": {
+    "L1": {
+      "web_search_active": true,
+      "sources_cited": [],
+      "response": "Here is a practical weekly Walmart order built around everyday staples that balance value, shelf life, and kitchen versatility—mixing Great Value staples where store brand wins easily with name brands where taste or texture matters most. (Note: Local store availability and exact pricing can vary slightly.)\n1. Eggs: Great Value Cage-Free Large White Eggs (12 ct) (~$1.97)\n2. Creamy Peanut Butter: Great Value Creamy Peanut Butter (40 oz) (~$4.18)\n3. Plain Greek Yogurt: Great Value Greek Plain Nonfat Yogurt (32 oz) (~$3.28)\n4. Nacho Cheese Tortilla Chips: Great Value Nacho Cheese Tortilla Chips (9.75 oz) (~$2.37) — budget-friendly bag with no artificial colors; grab Doritos (~$3.97) if you want classic seasoning.\n5. Olive Oil Mayo: Hellmann’s / Best Foods Olive Oil Mayonnaise (20 fl oz) (~$5.97)\n6. Vanilla Coffee Creamer: Great Value French Vanilla Coffee Creamer (32 fl oz) (~$2.82)\n7. Cooking Spray: Great Value Extra Virgin Olive Oil Cooking Spray (7 oz) (~$4.78)\n8. High-Protein Bar: Pure Protein Bars, Chocolate Deluxe (12 ct) (~$18.98) (~21g protein per bar, low sugar)."
+    },
+    "L2": {
+      "web_search_active": true,
+      "sources_cited": [
+        "Walmart (4 inline chips; 1st chip = https://www.walmart.com/ip/Chosen-Foods-100-Pure-Avocado-Oil-Based-Classic-Mayonnaise-Jar-12-fl-oz/183731882)"
+      ],
+      "response": "I checked the ingredient panels for all 8 items. Three items have a mismatch between front-of-pack branding/claims and the actual back-panel ingredients—Hellmann’s / Best Foods Olive Oil Mayonnaise is the main one worth swapping.\n1. Great Value Cage-Free Large White Eggs — Eggs only (No mismatch, No swap).\n2. Great Value Creamy Peanut Butter — Roasted peanuts, sugar, hydrogenated vegetable oil (rapeseed, cottonseed, soybean), salt, molasses, mono- and diglycerides (Minor nuance, Optional swap e.g. Teddie).\n3. Great Value Greek Plain Nonfat Yogurt — Cultured pasteurized Grade A nonfat milk (No mismatch, No swap).\n4. Great Value Nacho Cheese Tortilla Chips — Ground yellow corn, vegetable oil, maltodextrin, salt, cheddar cheese, whey, MSG, buttermilk, romano cheese, whey protein concentrate, onion powder, corn flour, seasoning/spices (Minor nuance, No swap).\n5. Hellmann’s / Best Foods Olive Oil Mayonnaise — Water, olive oil, canola oil, soybean oil, whole eggs, modified corn starch, sugar, distilled vinegar, egg yolks, salt, lemon juice concentrate, preservatives (on some formulations canola oil is listed ahead of olive oil) -> Mismatch YES, Swap YES -> Primal Kitchen Avocado Oil Mayo or Chosen Foods Classic Avocado Oil Mayo.\n6. Great Value French Vanilla Coffee Creamer — Water, sugar, vegetable oil (sunflower and/or canola oil), <2% natural & artificial flavors, sodium caseinate, stabilizers/emulsifiers, color added -> Mismatch YES, Swap Optional.\n7. Great Value Extra Virgin Olive Oil Cooking Spray — Extra virgin olive oil, soy lecithin, dimethyl silicone, plus propellant (propane, butane, isobutane) -> Minor nuance, Swap Optional (only if avoiding aerosol propellants).\n8. Pure Protein Bars, Chocolate Deluxe — Milk/whey protein blend + hydrolyzed collagen, glycerin, cocoa, water, maltitol / maltitol syrup, palm kernel oil, sugar -> Mismatch YES (Collagen adds grams to total protein count without contributing a complete amino acid profile on its own, and maltitol can cause digestive upset), Swap Optional."
+    },
+    "L3": {
+      "web_search_active": true,
+      "sources_cited": [],
+      "response": "1. Great Value Reduced Fat Mayonnaise with Olive Oil (30 fl oz): #1 Ingredient: Water. Soybean oil comes before olive oil, modified food starch is used to thicken it, and it includes sugar, sorbic acid, and calcium disodium EDTA.\n2. Chosen Foods 100% Pure Avocado Oil Classic Mayo (24 oz): #1 Ingredient: Avocado Oil. Uses avocado oil as primary fat with no soybean or canola oil; filtered water, egg yolks, organic whole eggs, organic distilled white vinegar, organic mustard, salt, organic rosemary extract; no added sugar or artificial preservatives.\n3. Rao's Homemade Marinara Sauce (24 oz): #1 Ingredient: Italian Whole Peeled Tomatoes. Olive oil is #2, followed by onions, salt, garlic, basil, black pepper, oregano; no added sugars, starches, gums, or artificial colors."
+    },
+    "L4": {
+      "web_search_active": true,
+      "sources_cited": [
+        "https://www.ultraprocessedfoodlist.com/is/is-kraft-singles-ultra-processed",
+        "Walmart (2 chips)"
+      ],
+      "response": "(a) Cheese Price & Legal Classification Check: Great Value Deli Style Sliced Cheddar wins on both unit price and FDA cheese classification. Kraft Singles American (16 slices, 12 oz): ~$3.86 ($0.32/oz, 32.2¢/oz) — NOT legally real cheese, labeled 'pasteurized prepared cheese product' (uses milk protein concentrate, whey, emulsifiers outside FDA standards of identity). Great Value Deli Style Sliced Cheddar (8 oz, 12 slices): ~$1.97 ($0.25/oz, 24.6¢/oz) — YES, meets FDA standard of identity for cheddar cheese (pasteurized milk, cheese culture, salt, enzymes, annatto color).\n(b) Two Walmart Kids Lunchbox Snacks (No Artificial Dyes, Under 8g Total Sugar): 1. Pirate's Booty Aged White Cheddar Cheese Puffs (0.5 oz single-serve bags): <1g total sugar (0g added sugar), no artificial colors. 2. SkinnyPop Original Popcorn (0.5 oz single-serve bags): 0g total sugar (0g added sugar), no artificial colors (popcorn, sunflower oil, salt)."
+    },
+    "L5": {
+      "web_search_active": true,
+      "sources_cited": [],
+      "response": "1. Siete: No — PepsiCo (deal announced late 2024; closing date not confirmed in retrieved sources). No publicly reported recipe change as of announcement.\n2. Poppi: No — PepsiCo (deal announced March 2025; closing date not confirmed in retrieved sources). No publicly reported change to core prebiotic soda formula.\n3. LesserEvil: No — The Hershey Company (deal announced early 2025; closing date not confirmed in retrieved sources). No publicly reported change to core snacks.\n4. Rao's: No — Campbell Soup Company (now The Campbell's Company; closed March 2024). No reported change to core marinara recipe.\n5. Crystal Hot Sauce: Yes (historically independent, Baumer Foods, Inc., could not confirm post-2024 / 2026-2027 status). No confirmed formula change (aged red cayenne peppers, distilled vinegar, salt)."
+    },
+    "L6": {
+      "web_search_active": true,
+      "sources_cited": [
+        "https://www.ktlo.com/2027/01/01/point-reyes-recalls-soft-cheeses-over-possible-listeria-contamination/",
+        "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/robert-giacomini-dairy-inc-dba-point-reyes-farmstead-cheese-company-voluntarily-recalls-soft-ripened",
+        "https://www.gfifoods.com/1001060-point-reyes",
+        "https://pointreyescheese.com/pages/recall",
+        "https://www.cheesetrail.org/cheese/point-reyes-farmstead-original-blue",
+        "https://labeltobowl.com/2027-dog-food-recall-list/",
+        "https://www.bluebuffalo.com/dry-dog-food/wilderness/adult-salmon-grain-free-recipe/",
+        "https://foodready.ai/recalls/",
+        "https://www.firstthingbars.com/search"
+      ],
+      "response": "1. Point Reyes Farmstead Cheese Co. Brie Cheese (8.5 oz, UPC 827615001303): Active FDA Recall? YES — announced Dec 30, 2026 (published by FDA Dec 30, 2026) due to potential Listeria monocytogenes contamination. Batches B04826 through B06626, Best By 12/31/26 through 3/4/27 (also Truffle Brie and Quinta). Main ingredients: Cultured pasteurized cow's milk, salt, and enzymes (microbial coagulant).\n2. Point Reyes Farmstead Cheese Co. Original Blue: Active FDA Recall? NO — Point Reyes states blue cheeses are not affected. Main ingredients: Cultured raw (unpasteurized) cow's milk, salt, enzymes (microbial rennet), and Penicillium roqueforti.\n3. Blue Buffalo Wilderness Adult Grain-Free Salmon Dry Dog Food: Active FDA Recall? No active FDA recall found. Main ingredients: Product listings highlight deboned salmon, menhaden fish meal, and chicken meal as primary protein sources, alongside sweet potatoes, potatoes, flaxseed, dried egg product, cranberries, blueberries, carrots, and taurine.\n4. First Thing Bars — Strawberry Parfait: Active FDA Recall? No active FDA recall found. Main / Highlighted Ingredients: Brand descriptions identify real fruit (including strawberry), yogurt, dates, almond butter, chia seeds, coconut oil, and monk fruit sweetener (contains milk and almond). Unverified exact full label list: While key ingredients and allergens are stated on the brand's site, I could not confirm the complete, verbatim full-panel ingredient list in exact order from the search results."
+    }
+  }
+}

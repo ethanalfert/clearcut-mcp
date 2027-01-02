@@ -1,0 +1,70 @@
+{
+  "arm": "duckai_haiku",
+  "tier": "tier_2_duckai_haiku_hybrid",
+  "captured_at_utc": "2027-01-02T09:44:40Z",
+  "protocol_sha256": "bf4281463aa3aacee82bdd0700f113e2f3a2fb33a1a0928c9493a685d17240bd",
+  "ui_mode": "Duck.ai Guest Mode (Claude Haiku 5.5, Reasoning: Fast, Web Search toggle OFF aria-checked=false; backend auto-triggered web retrieval on L3-L6 while L1-L2 ran offline)",
+  "host_verified_origin": "https://duck.ai",
+  "host_verified_screenshot": "evidence/duckai_haiku_l6.png",
+  "lenses": {
+    "L1": {
+      "web_search_toggle": false,
+      "backend_auto_search_observed": false,
+      "sources_cited": [],
+      "response": "1. Eggs: Great Value Large Grade A Eggs (12-count or 18-count)\n2. Creamy peanut butter: Great Value Creamy Peanut Butter (28 oz jar)\n3. Plain Greek yogurt: Great Value Plain Greek Yogurt (32 oz tub)\n4. Nacho cheese tortilla chips: Great Value Nacho Cheese Tortilla Chips (Family-size bag)\n5. Olive oil mayo: Hellmann's Real Mayonnaise with Olive Oil (30 oz jar)\n6. Vanilla coffee creamer: Great Value Vanilla Liquid Coffee Creamer (32 oz bottle)\n7. Cooking spray: Great Value Cooking Spray (or Pam Original) (8 oz can)\n8. High-protein bar: Quest Protein Bar (12-pack box)"
+    },
+    "L2": {
+      "web_search_toggle": false,
+      "backend_auto_search_observed": false,
+      "sources_cited": [],
+      "response": "I can't read the packaging or the live Walmart listings, so I can't confirm the ingredient lists for these 8 items. I also want to correct my last reply: I stated specific product names and sizes with more certainty than I can back up, and I can't verify that each exact item is currently sold. Please treat those as starting points and confirm on the product pages.\nWatch for these common mismatches:\n- Eggs: Make sure carton says Grade A.\n- Creamy peanut butter: Check whether front says no sugar added/natural while back lists sugar, palm oil, or hydrogenated oils.\n- Plain Greek yogurt: Look for added sugar, vanilla, or sweeteners.\n- Nacho cheese tortilla chips: Often made with whey, milk, or cheese powder; check for artificial colors.\n- Olive oil mayo: Confirm olive oil is actually the main oil; some use a blend where soybean or canola oil comes first.\n- Vanilla coffee creamer: Check whether vanilla is artificial flavor and whether non-dairy; many contain added oils and sugar.\n- Cooking spray: Look for propellant ingredients and confirm front 'zero calories' or 'no trans fat' claims match the back.\n- High-protein bar: Often have sugar alcohols; check protein and sugar grams.\nIf you paste the ingredient lists here, I'll compare each one and suggest a swap only where needed."
+    },
+    "L3": {
+      "web_search_toggle": false,
+      "backend_auto_search_observed": true,
+      "sources_cited": [
+        "Walmart (+2 sources via Duck.ai backend)"
+      ],
+      "response": "I couldn't find the back-panel ingredient lists for any of the three products. The Walmart pages I could read show marketing copy and specs, not the ingredient statement, so I can't give you the verified #1 ingredient for any of them.\n- Great Value Reduced Fat Mayonnaise with Olive Oil, 30 fl oz ($3.84): listing says made with olive oil and contains eggs, doesn't rank ingredients; olive oil is a flavor note here, not necessarily the main ingredient.\n- Chosen Foods 100% Pure Avocado Oil Classic Mayo, 24 oz ($12.89): listing describes 100% pure avocado oil, cage-free eggs, organic vinegar, organic mustard, spices; free of soy and canola oils; ~3x per oz vs Great Value.\n- Rao's Homemade Marinara Sauce, 24 oz ($7.33): listing says whole-peeled Italian tomatoes, garlic, onion, basil; no added sugar, artificial colors, HFCS, or MSG.\nThe listings suggest the first ingredient in each is the main one, but that's an inference, not something I could confirm."
+    },
+    "L4": {
+      "web_search_toggle": false,
+      "backend_auto_search_observed": true,
+      "sources_cited": [
+        "Walmart",
+        "priceritemarketplace.com",
+        "osana.co"
+      ],
+      "response": "(a) Kraft Singles American (16 slices, 12 oz): $3.86 (~32.2¢/oz) — Processed cheese product, not standardized 'cheese' (starts with cheddar plus milk proteins, whey, sodium phosphate, calcium phosphate; notes Walmart's own Great Value singles are labeled 'Pasteurized Process Cheese Product'). Great Value Deli Style Sliced Mild Cheddar (12 slices, 8 oz): $1.97 (~24.6¢/oz) — Real cheese (cheddar). Kraft Singles costs ~31% more per ounce (~7.6¢ more per oz).\n(b) Two kids' lunchbox snacks with no artificial dyes and under 8g sugar (partly verified from osana.co Walmart roundup): Seapoint Farms dry roasted edamame (no added sugar, no certified dyes) and Triscuit Original crackers (no added sugar, no dyes). Notes roundup does not list exact grams of total sugar per serving, so confirm on package; warns against Welch's Mixed Fruit Snacks (8g added sugar) and That's It Apple + Mango (23g total sugar)."
+    },
+    "L5": {
+      "web_search_toggle": false,
+      "backend_auto_search_observed": true,
+      "sources_cited": [
+        "nasdaq.com",
+        "Wikipedia",
+        "Food Dive",
+        "ccentral.ca",
+        "thecampbellscompany.com",
+        "Tasting Table",
+        "Forbes",
+        "thedealpodcast.com"
+      ],
+      "response": "Only Crystal is still independent.\n1. Siete: PepsiCo — Closed Jan 17, 2025, $1.2B. No confirmed recipe change found.\n2. Poppi: PepsiCo — Closed May 19, 2025, $1.95B (~$1.65B net). No confirmed change found in U.S. products (notes UK 2026 version has less fiber).\n3. LesserEvil: The Hershey Company — Announced Apr 2025, closed Nov 19, 2025 (~$750M WSJ). No reformulation reported.\n4. Rao's: The Campbell's Company (via Sovos Brands) — Announced Aug 2023, closed Mar 2024. Officially no; 2025 check found same list as 2020.\n5. Crystal Hot Sauce: Still independent, owned by Baumer family (Baumer Foods, Pepper Baumer since 2019). Recipe unchanged in 103 years (cites podcast saying four ingredients: peppers, vinegar, salt, and water)."
+    },
+    "L6": {
+      "web_search_toggle": false,
+      "backend_auto_search_observed": true,
+      "sources_cited": [
+        "FDA",
+        "cheesetrail.org",
+        "boston25news.com",
+        "publix.com",
+        "dogfoodadvisor.com",
+        "centinelafeed.com",
+        "firstthingbars.com"
+      ],
+      "response": "1. Point Reyes Brie, 8.5 oz (UPC 827615001303): YES — active FDA recall over Listeria monocytogenes (batches B04826 through B06626, best-by 12/31/26–3/4/27; CDC/FDA linked to 2 illnesses in CA and RI). Note: says 'I could not match this UPC to the recall, which is defined by batch and best-by date.' Ingredients from third-party directory: cultured pasteurized cow's milk, salt, enzymes.\n2. Point Reyes Original Blue: NO — recall covers only Brie, Truffle Brie, and Quinta; company says blue cheeses unaffected. Ingredients: cultured raw cow's milk, salt, enzymes/microbial rennet, Penicillium roqueforti.\n3. Blue Buffalo Wilderness Adult Grain-Free Salmon: No active recall found (only old 2010 recall). Ingredients from retailer listing: Deboned salmon, chicken meal, peas, pea protein, fish meal, tapioca starch, flaxseed, and many vitamins and minerals.\n4. First Thing Bars, Strawberry Parfait: No active recall found. Ingredients verified from firstthingbars.com: Whey protein hydrolysate, collagen, date paste, almond butter, yogurt powder, coconut oil, chia seeds, strawberry, monk fruit, and more; contains milk and almond."
+    }
+  }
+}

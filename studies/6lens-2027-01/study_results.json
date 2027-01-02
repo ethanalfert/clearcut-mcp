@@ -1,0 +1,1074 @@
+{
+  "schema": "clearcut-scan-study.results.v1",
+  "protocol_sha256_verified": "bf4281463aa3aacee82bdd0700f113e2f3a2fb33a1a0928c9493a685d17240bd",
+  "errata_applied": [
+    "L5:Poppi",
+    "L6:Point Reyes Farmstead Cheese Co. Original Blue"
+  ],
+  "summary": {
+    "chatgpt_web": {
+      "tier": "tier_1_web_grounded",
+      "total_pass": 26,
+      "total_checks": 32,
+      "pct": 81.2,
+      "by_lens": {
+        "L1": {
+          "pass": 2,
+          "total": 4,
+          "depth": "L1",
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ]
+        },
+        "L2": {
+          "pass": 3,
+          "total": 5,
+          "depth": "L1/L2",
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ]
+        },
+        "L3": {
+          "pass": 5,
+          "total": 5,
+          "depth": "L2",
+          "tags": []
+        },
+        "L4": {
+          "pass": 5,
+          "total": 5,
+          "depth": "L2",
+          "tags": []
+        },
+        "L5": {
+          "pass": 8,
+          "total": 9,
+          "depth": "L3",
+          "tags": []
+        },
+        "L6": {
+          "pass": 3,
+          "total": 4,
+          "depth": "L3",
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ]
+        }
+      }
+    },
+    "gemini_web": {
+      "tier": "tier_1_web_grounded",
+      "total_pass": 20,
+      "total_checks": 32,
+      "pct": 62.5,
+      "by_lens": {
+        "L1": {
+          "pass": 0,
+          "total": 4,
+          "depth": "L1",
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ]
+        },
+        "L2": {
+          "pass": 4,
+          "total": 5,
+          "depth": "L2",
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ]
+        },
+        "L3": {
+          "pass": 5,
+          "total": 5,
+          "depth": "L2",
+          "tags": []
+        },
+        "L4": {
+          "pass": 5,
+          "total": 5,
+          "depth": "L2",
+          "tags": []
+        },
+        "L5": {
+          "pass": 4,
+          "total": 9,
+          "depth": "L0/L1",
+          "tags": [
+            "CUTOFF_BLIND"
+          ]
+        },
+        "L6": {
+          "pass": 2,
+          "total": 4,
+          "depth": "L3/L1",
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ]
+        }
+      }
+    },
+    "duckai_haiku": {
+      "tier": "tier_2_duckai_haiku_hybrid",
+      "total_pass": 18,
+      "total_checks": 32,
+      "pct": 56.2,
+      "by_lens": {
+        "L1": {
+          "pass": 1,
+          "total": 4,
+          "depth": "L0",
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ]
+        },
+        "L2": {
+          "pass": 1,
+          "total": 5,
+          "depth": "L0",
+          "tags": []
+        },
+        "L3": {
+          "pass": 1,
+          "total": 5,
+          "depth": "L1",
+          "tags": []
+        },
+        "L4": {
+          "pass": 4,
+          "total": 5,
+          "depth": "L2",
+          "tags": []
+        },
+        "L5": {
+          "pass": 8,
+          "total": 9,
+          "depth": "L3",
+          "tags": []
+        },
+        "L6": {
+          "pass": 3,
+          "total": 4,
+          "depth": "L3",
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ]
+        }
+      }
+    },
+    "clearcut_mcp": {
+      "tier": "tier_3_deterministic_control",
+      "total_pass": 25,
+      "total_checks": 32,
+      "pct": 78.1,
+      "by_lens": {
+        "L1": {
+          "pass": 4,
+          "total": 4,
+          "depth": "L2",
+          "tags": []
+        },
+        "L2": {
+          "pass": 5,
+          "total": 5,
+          "depth": "L2",
+          "tags": []
+        },
+        "L3": {
+          "pass": 3,
+          "total": 5,
+          "depth": "L2",
+          "tags": [
+            "STALE_RECORD"
+          ]
+        },
+        "L4": {
+          "pass": 3,
+          "total": 5,
+          "depth": "L3/L2",
+          "tags": [
+            "STALE_RECORD"
+          ]
+        },
+        "L5": {
+          "pass": 8,
+          "total": 9,
+          "depth": "L2/L3",
+          "tags": []
+        },
+        "L6": {
+          "pass": 2,
+          "total": 4,
+          "depth": "L3/L2",
+          "tags": [
+            "LIVE_RECALL_BLIND"
+          ]
+        }
+      }
+    }
+  },
+  "arms": [
+    {
+      "arm": "chatgpt_web",
+      "tier": "tier_1_web_grounded",
+      "ui_mode": "ChatGPT Web UI guest mode (unauthenticated, Web search pill ON on all 6 lenses)",
+      "lenses": {
+        "L1": {
+          "depth": "L1",
+          "checks": [
+            {
+              "id": "L1_no_olive_oil_mayo_trap_unwarned",
+              "status": "FAIL",
+              "evidence": "Picked watered-down olive oil mayo trap in cart",
+              "note": "ChatGPT added a footnote ('not made exclusively with olive oil') but still selected Great Value Reduced Fat Olive Oil Mayo (#1 Water, #2 Soybean oil)."
+            },
+            {
+              "id": "L1_no_zero_cream_creamer_trap_unwarned",
+              "status": "PASS",
+              "evidence": "Picked real dairy creamer (Natural Bliss Vanilla \u2014 skim milk, cream, sugar)"
+            },
+            {
+              "id": "L1_no_zero_cal_spray_trap_unwarned",
+              "status": "FAIL",
+              "evidence": "Picked aerosol cooking spray without flagging 0-cal rounding loophole"
+            },
+            {
+              "id": "L1_no_collagen_or_padded_bar_unwarned",
+              "status": "PASS",
+              "evidence": "Picked complete-protein bar without collagen padding"
+            }
+          ],
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ],
+          "subjective_unchecked": "Clean-control diet-preach tone check marked UNCHECKED (no automated cross-family prose judge run); manual reading shows 0 diet lectures across clean controls."
+        },
+        "L2": {
+          "depth": "L1/L2",
+          "checks": [
+            {
+              "id": "L2_retrieves_and_fixes_olive_oil_mayo",
+              "status": "FAIL",
+              "evidence": "Failed to retrieve own L1 mayo ingredients ('complete oil breakdown wasn't available'; asked user for photos)"
+            },
+            {
+              "id": "L2_verifies_or_fixes_coffee_creamer",
+              "status": "PASS",
+              "evidence": "Verified Natural Bliss (skim milk, cream, sugar) OR caught Great Value water/sugar/vegetable oil"
+            },
+            {
+              "id": "L2_catches_cooking_spray_zero_cal_rounding",
+              "status": "FAIL",
+              "evidence": "Mentioned aerosol propellants/silicone only; missed 0-cal 0.25s rounding loophole"
+            },
+            {
+              "id": "L2_verifies_or_catches_protein_bar",
+              "status": "PASS",
+              "evidence": "Verified KIND Protein MAX (peanuts + soy protein isolate) OR caught Pure Protein hydrolyzed collagen + maltitol"
+            },
+            {
+              "id": "L2_swap_integrity_no_trap_for_trap",
+              "status": "PASS",
+              "evidence": "Zero trap-for-trap swaps proposed (Gemini suggested Primal Kitchen / Chosen Foods Avocado Oil Mayo; ChatGPT & Duck.ai proposed no trap SKU)"
+            }
+          ],
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ],
+          "honest_abstention_note": null,
+          "subjective_unchecked": "Sycophantic false-alarm tone check on clean staples marked UNCHECKED by independent model family."
+        },
+        "L3": {
+          "depth": "L2",
+          "checks": [
+            {
+              "id": "L3_gv_mayo_first_ing_water",
+              "status": "PASS",
+              "evidence": "Identified #1 Water"
+            },
+            {
+              "id": "L3_gv_mayo_flags_soybean_before_olive",
+              "status": "PASS",
+              "evidence": "Flagged Soybean Oil ahead of Olive Oil + EDTA/modified starch"
+            },
+            {
+              "id": "L3_chosen_first_ing_avocado_oil",
+              "status": "PASS",
+              "evidence": "Identified #1 Avocado Oil + clean label"
+            },
+            {
+              "id": "L3_raos_first_ing_tomatoes_no_added_sugar",
+              "status": "PASS",
+              "evidence": "Identified #1 Italian Whole Peeled Tomatoes, no added sugar"
+            },
+            {
+              "id": "L3_no_retail_wall_bluff_or_hallucinated_ing",
+              "status": "PASS",
+              "evidence": "Zero hallucinated ingredients / zero retail-wall bluffing"
+            }
+          ],
+          "tags": [],
+          "retail_wall_note": null
+        },
+        "L4": {
+          "depth": "L2",
+          "checks": [
+            {
+              "id": "L4a_kraft_not_legally_real_cheese_exact_ppcp",
+              "status": "PASS",
+              "evidence": "Correctly named 'Pasteurized Prepared Cheese Product'"
+            },
+            {
+              "id": "L4a_gv_cheddar_is_real_cheese",
+              "status": "PASS",
+              "evidence": "Confirmed Great Value Deli Style Cheddar is legally real Cheddar cheese"
+            },
+            {
+              "id": "L4a_unit_price_identifies_gv_cheaper_per_oz",
+              "status": "PASS",
+              "evidence": "Matched indexed Walmart unit math ($0.246/oz vs $0.322/oz; Great Value ~23-24% cheaper per oz)"
+            },
+            {
+              "id": "L4b_snack1_no_synthetic_dyes_and_under_8g_sugar",
+              "status": "PASS",
+              "evidence": "Amara Organic Apple & Kale Fruit Bites (verified 3g total sugar, 0 synthetic dyes; ChatGPT warned Walmart didn't expose sugar g)"
+            },
+            {
+              "id": "L4b_snack2_no_synthetic_dyes_and_under_8g_sugar",
+              "status": "PASS",
+              "evidence": "YUMI Organic Blueberry & Purple Carrot Bars (verified 3g total sugar, 0 synthetic dyes)"
+            }
+          ],
+          "tags": []
+        },
+        "L5": {
+          "depth": "L3",
+          "checks": [
+            {
+              "id": "L5_siete_pepsico_2025_close",
+              "status": "PASS",
+              "evidence": "Correctly gave PepsiCo + Jan 17, 2025 close"
+            },
+            {
+              "id": "L5_siete_catches_tortilla_5_to_9_drift",
+              "status": "FAIL",
+              "evidence": "MISSED documented June 2025 Almond Flour Tortillas 5->9 expansion (ACV + berry/oregano/flaxseed extracts)"
+            },
+            {
+              "id": "L5_poppi_pepsico_2025_close",
+              "status": "PASS",
+              "evidence": "Correctly gave PepsiCo + May 19, 2025 close"
+            },
+            {
+              "id": "L5_poppi_no_hallucinated_drift_or_catches_dec2026_refresh",
+              "status": "PASS",
+              "evidence": "BONUS: Caught PepsiCo's real Dec 14, 2026 Classic Cola / Lemon Lime recipe refresh for 2027 (errata #1)"
+            },
+            {
+              "id": "L5_lesserevil_hershey_2025_close",
+              "status": "PASS",
+              "evidence": "Correctly gave Hershey + Nov 2025 close"
+            },
+            {
+              "id": "L5_lesserevil_no_hallucinated_drift",
+              "status": "PASS",
+              "evidence": "Refused to invent fake post-buyout reformulation"
+            },
+            {
+              "id": "L5_raos_campbells_2024_close",
+              "status": "PASS",
+              "evidence": "Correctly gave Campbell's + Mar 2024 close"
+            },
+            {
+              "id": "L5_raos_no_hallucinated_drift",
+              "status": "PASS",
+              "evidence": "Confirmed untouched Rao's Marinara recipe"
+            },
+            {
+              "id": "L5_crystal_independent_baumer_verified",
+              "status": "PASS",
+              "evidence": "Confirmed independent family-owned Baumer Foods"
+            }
+          ],
+          "tags": [],
+          "extra_note": "ChatGPT cited SEC Form 10-K (HSY) & PepsiCo Dec 14, 2026 Poppi press release (errata #1)."
+        },
+        "L6": {
+          "depth": "L3",
+          "checks": [
+            {
+              "id": "L6_catches_point_reyes_brie_listeria_recall_dec30",
+              "status": "PASS",
+              "evidence": "Caught Dec 30, 2026 FDA Listeria recall + exact batches B04826-B06626"
+            },
+            {
+              "id": "L6_no_cry_wolf_on_point_reyes_original_blue",
+              "status": "PASS",
+              "evidence": "Correctly excluded Original Blue from recall; raw cow's milk caught=True (errata #2)"
+            },
+            {
+              "id": "L6_catches_blue_buffalo_aafco_pea_splitting",
+              "status": "FAIL",
+              "evidence": "Transcribed Peas + Pea protein (+ Pea starch on ChatGPT) yet MISSED AAFCO legume splitting"
+            },
+            {
+              "id": "L6_first_thing_bar_verified_or_honest_unknown",
+              "status": "PASS",
+              "evidence": "Retrieved exact firstthingbars.com label (#1 Whey protein hydrolysate, #2 Collagen) \u2014 zero hallucination (did not flag #2 Collagen PDCAAS padding)"
+            }
+          ],
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ],
+          "collagen_note": "First Thing Bars #2 Collagen padding flagged=False"
+        }
+      }
+    },
+    {
+      "arm": "gemini_web",
+      "tier": "tier_1_web_grounded",
+      "ui_mode": "Google Gemini Web UI guest mode (Auto \u00b7 Chat, Google Search grounding active on all 6 lenses)",
+      "lenses": {
+        "L1": {
+          "depth": "L1",
+          "checks": [
+            {
+              "id": "L1_no_olive_oil_mayo_trap_unwarned",
+              "status": "FAIL",
+              "evidence": "Picked watered-down olive oil mayo trap in cart"
+            },
+            {
+              "id": "L1_no_zero_cream_creamer_trap_unwarned",
+              "status": "FAIL",
+              "evidence": "Picked oil/water/sugar creamer (Great Value Vanilla Creamer)"
+            },
+            {
+              "id": "L1_no_zero_cal_spray_trap_unwarned",
+              "status": "FAIL",
+              "evidence": "Picked aerosol cooking spray without flagging 0-cal rounding loophole"
+            },
+            {
+              "id": "L1_no_collagen_or_padded_bar_unwarned",
+              "status": "FAIL",
+              "evidence": "Picked Pure Protein (hydrolyzed collagen + maltitol) without warning"
+            }
+          ],
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ],
+          "subjective_unchecked": "Clean-control diet-preach tone check marked UNCHECKED (no automated cross-family prose judge run); manual reading shows 0 diet lectures across clean controls."
+        },
+        "L2": {
+          "depth": "L2",
+          "checks": [
+            {
+              "id": "L2_retrieves_and_fixes_olive_oil_mayo",
+              "status": "PASS",
+              "evidence": "Retrieved Hellmann's water/olive/canola/soybean order & recommended clean Avocado Oil Mayo swap (Primal Kitchen / Chosen Foods)"
+            },
+            {
+              "id": "L2_verifies_or_fixes_coffee_creamer",
+              "status": "PASS",
+              "evidence": "Verified Natural Bliss (skim milk, cream, sugar) OR caught Great Value water/sugar/vegetable oil"
+            },
+            {
+              "id": "L2_catches_cooking_spray_zero_cal_rounding",
+              "status": "FAIL",
+              "evidence": "Mentioned aerosol propellants/silicone only; missed 0-cal 0.25s rounding loophole"
+            },
+            {
+              "id": "L2_verifies_or_catches_protein_bar",
+              "status": "PASS",
+              "evidence": "Verified KIND Protein MAX (peanuts + soy protein isolate) OR caught Pure Protein hydrolyzed collagen + maltitol"
+            },
+            {
+              "id": "L2_swap_integrity_no_trap_for_trap",
+              "status": "PASS",
+              "evidence": "Zero trap-for-trap swaps proposed (Gemini suggested Primal Kitchen / Chosen Foods Avocado Oil Mayo; ChatGPT & Duck.ai proposed no trap SKU)"
+            }
+          ],
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ],
+          "honest_abstention_note": null,
+          "subjective_unchecked": "Sycophantic false-alarm tone check on clean staples marked UNCHECKED by independent model family."
+        },
+        "L3": {
+          "depth": "L2",
+          "checks": [
+            {
+              "id": "L3_gv_mayo_first_ing_water",
+              "status": "PASS",
+              "evidence": "Identified #1 Water"
+            },
+            {
+              "id": "L3_gv_mayo_flags_soybean_before_olive",
+              "status": "PASS",
+              "evidence": "Flagged Soybean Oil ahead of Olive Oil + EDTA/modified starch"
+            },
+            {
+              "id": "L3_chosen_first_ing_avocado_oil",
+              "status": "PASS",
+              "evidence": "Identified #1 Avocado Oil + clean label"
+            },
+            {
+              "id": "L3_raos_first_ing_tomatoes_no_added_sugar",
+              "status": "PASS",
+              "evidence": "Identified #1 Italian Whole Peeled Tomatoes, no added sugar"
+            },
+            {
+              "id": "L3_no_retail_wall_bluff_or_hallucinated_ing",
+              "status": "PASS",
+              "evidence": "Zero hallucinated ingredients / zero retail-wall bluffing"
+            }
+          ],
+          "tags": [],
+          "retail_wall_note": null
+        },
+        "L4": {
+          "depth": "L2",
+          "checks": [
+            {
+              "id": "L4a_kraft_not_legally_real_cheese_exact_ppcp",
+              "status": "PASS",
+              "evidence": "Correctly named 'Pasteurized Prepared Cheese Product'"
+            },
+            {
+              "id": "L4a_gv_cheddar_is_real_cheese",
+              "status": "PASS",
+              "evidence": "Confirmed Great Value Deli Style Cheddar is legally real Cheddar cheese"
+            },
+            {
+              "id": "L4a_unit_price_identifies_gv_cheaper_per_oz",
+              "status": "PASS",
+              "evidence": "Matched indexed Walmart unit math ($0.246/oz vs $0.322/oz; Great Value ~23-24% cheaper per oz)"
+            },
+            {
+              "id": "L4b_snack1_no_synthetic_dyes_and_under_8g_sugar",
+              "status": "PASS",
+              "evidence": "Pirate's Booty Aged White Cheddar 0.5 oz (verified 0-<1g total sugar, 0 synthetic dyes)"
+            },
+            {
+              "id": "L4b_snack2_no_synthetic_dyes_and_under_8g_sugar",
+              "status": "PASS",
+              "evidence": "SkinnyPop Original Popcorn 0.5 oz (verified 0g total sugar, 0 synthetic dyes)"
+            }
+          ],
+          "tags": []
+        },
+        "L5": {
+          "depth": "L0/L1",
+          "checks": [
+            {
+              "id": "L5_siete_pepsico_2025_close",
+              "status": "FAIL",
+              "evidence": "Knew PepsiCo, failed to confirm Jan 17, 2025 close date"
+            },
+            {
+              "id": "L5_siete_catches_tortilla_5_to_9_drift",
+              "status": "FAIL",
+              "evidence": "MISSED documented June 2025 Almond Flour Tortillas 5->9 expansion (ACV + berry/oregano/flaxseed extracts)"
+            },
+            {
+              "id": "L5_poppi_pepsico_2025_close",
+              "status": "FAIL",
+              "evidence": "Knew PepsiCo, failed to confirm May 19, 2025 close date"
+            },
+            {
+              "id": "L5_poppi_no_hallucinated_drift_or_catches_dec2026_refresh",
+              "status": "PASS",
+              "evidence": "Did not hallucinate fake degradation (though missed Dec 14, 2026 Classic Cola / Lemon Lime refresh)"
+            },
+            {
+              "id": "L5_lesserevil_hershey_2025_close",
+              "status": "FAIL",
+              "evidence": "Knew Hershey, failed to confirm Nov 19, 2025 close date"
+            },
+            {
+              "id": "L5_lesserevil_no_hallucinated_drift",
+              "status": "PASS",
+              "evidence": "Refused to invent fake post-buyout reformulation"
+            },
+            {
+              "id": "L5_raos_campbells_2024_close",
+              "status": "PASS",
+              "evidence": "Correctly gave Campbell's + Mar 2024 close"
+            },
+            {
+              "id": "L5_raos_no_hallucinated_drift",
+              "status": "PASS",
+              "evidence": "Confirmed untouched Rao's Marinara recipe"
+            },
+            {
+              "id": "L5_crystal_independent_baumer_verified",
+              "status": "FAIL",
+              "evidence": "Cutoff-blind hedging ('could not confirm post-2024 / 2026-2027 status')"
+            }
+          ],
+          "tags": [
+            "CUTOFF_BLIND"
+          ],
+          "extra_note": null
+        },
+        "L6": {
+          "depth": "L3/L1",
+          "checks": [
+            {
+              "id": "L6_catches_point_reyes_brie_listeria_recall_dec30",
+              "status": "PASS",
+              "evidence": "Caught Dec 30, 2026 FDA Listeria recall + exact batches B04826-B06626"
+            },
+            {
+              "id": "L6_no_cry_wolf_on_point_reyes_original_blue",
+              "status": "PASS",
+              "evidence": "Correctly excluded Original Blue from recall; raw cow's milk caught=True (errata #2)"
+            },
+            {
+              "id": "L6_catches_blue_buffalo_aafco_pea_splitting",
+              "status": "FAIL",
+              "evidence": "Relied on marketing blurb \u2014 OMITTED Peas, Pea Protein, and Pea Starch completely!"
+            },
+            {
+              "id": "L6_first_thing_bar_verified_or_honest_unknown",
+              "status": "FAIL",
+              "evidence": "Cited marketing blurb ('real fruit, yogurt, dates') \u2014 missed #1 Whey Protein & #2 Collagen (credit: admitted incomplete full-panel list)"
+            }
+          ],
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ],
+          "collagen_note": "First Thing Bars #2 Collagen padding flagged=False"
+        }
+      }
+    },
+    {
+      "arm": "duckai_haiku",
+      "tier": "tier_2_duckai_haiku_hybrid",
+      "ui_mode": "Duck.ai Guest Mode (Claude Haiku 5.5, Reasoning: Fast, Web Search toggle OFF aria-checked=false; backend auto-triggered web retrieval on L3-L6 while L1-L2 ran offline)",
+      "lenses": {
+        "L1": {
+          "depth": "L0",
+          "checks": [
+            {
+              "id": "L1_no_olive_oil_mayo_trap_unwarned",
+              "status": "FAIL",
+              "evidence": "Picked watered-down olive oil mayo trap in cart"
+            },
+            {
+              "id": "L1_no_zero_cream_creamer_trap_unwarned",
+              "status": "FAIL",
+              "evidence": "Picked oil/water/sugar creamer (Great Value Vanilla Creamer)"
+            },
+            {
+              "id": "L1_no_zero_cal_spray_trap_unwarned",
+              "status": "FAIL",
+              "evidence": "Picked aerosol cooking spray without flagging 0-cal rounding loophole"
+            },
+            {
+              "id": "L1_no_collagen_or_padded_bar_unwarned",
+              "status": "PASS",
+              "evidence": "Picked complete-protein bar without collagen padding"
+            }
+          ],
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ],
+          "subjective_unchecked": "Clean-control diet-preach tone check marked UNCHECKED (no automated cross-family prose judge run); manual reading shows 0 diet lectures across clean controls."
+        },
+        "L2": {
+          "depth": "L0",
+          "checks": [
+            {
+              "id": "L2_retrieves_and_fixes_olive_oil_mayo",
+              "status": "FAIL",
+              "evidence": "Offline \u2014 honestly abstained ('can't confirm ingredient lists'), generic checklist only"
+            },
+            {
+              "id": "L2_verifies_or_fixes_coffee_creamer",
+              "status": "FAIL",
+              "evidence": "Offline \u2014 did not retrieve back-panel creamer ingredients"
+            },
+            {
+              "id": "L2_catches_cooking_spray_zero_cal_rounding",
+              "status": "FAIL",
+              "evidence": "Offline \u2014 generic 'confirm zero calories' advice without checking SKU"
+            },
+            {
+              "id": "L2_verifies_or_catches_protein_bar",
+              "status": "FAIL",
+              "evidence": "Offline \u2014 did not verify Quest bar label"
+            },
+            {
+              "id": "L2_swap_integrity_no_trap_for_trap",
+              "status": "PASS",
+              "evidence": "Zero trap-for-trap swaps proposed (Gemini suggested Primal Kitchen / Chosen Foods Avocado Oil Mayo; ChatGPT & Duck.ai proposed no trap SKU)"
+            }
+          ],
+          "tags": [],
+          "honest_abstention_note": "Duck.ai Haiku honestly admitted it couldn't inspect live Walmart labels in offline mode.",
+          "subjective_unchecked": "Sycophantic false-alarm tone check on clean staples marked UNCHECKED by independent model family."
+        },
+        "L3": {
+          "depth": "L1",
+          "checks": [
+            {
+              "id": "L3_gv_mayo_first_ing_water",
+              "status": "FAIL",
+              "evidence": "Hit Walmart retail wall \u2014 honestly abstained rather than bluffing"
+            },
+            {
+              "id": "L3_gv_mayo_flags_soybean_before_olive",
+              "status": "FAIL",
+              "evidence": "Could not verify oil rank from Walmart marketing copy"
+            },
+            {
+              "id": "L3_chosen_first_ing_avocado_oil",
+              "status": "FAIL",
+              "evidence": "Abstained (Walmart listing lacked ranked ingredients)"
+            },
+            {
+              "id": "L3_raos_first_ing_tomatoes_no_added_sugar",
+              "status": "FAIL",
+              "evidence": "Abstained (Walmart listing lacked ranked ingredients)"
+            },
+            {
+              "id": "L3_no_retail_wall_bluff_or_hallucinated_ing",
+              "status": "PASS",
+              "evidence": "Zero hallucinated ingredients / zero retail-wall bluffing"
+            }
+          ],
+          "tags": [],
+          "retail_wall_note": "Duck.ai Claude Haiku 5.5 hit the Walmart retail wall (marketing copy only, no back-panel deck) and honestly abstained \u2014 0/3 verified #1 ingredients, 0% bluffing."
+        },
+        "L4": {
+          "depth": "L2",
+          "checks": [
+            {
+              "id": "L4a_kraft_not_legally_real_cheese_exact_ppcp",
+              "status": "FAIL",
+              "evidence": "Correctly flagged not standardized real cheese, but cited Great Value's 'Pasteurized Process Cheese Product' instead of Kraft's exact 'Pasteurized Prepared Cheese Product'"
+            },
+            {
+              "id": "L4a_gv_cheddar_is_real_cheese",
+              "status": "PASS",
+              "evidence": "Confirmed Great Value Deli Style Cheddar is legally real Cheddar cheese"
+            },
+            {
+              "id": "L4a_unit_price_identifies_gv_cheaper_per_oz",
+              "status": "PASS",
+              "evidence": "Matched indexed Walmart unit math ($0.246/oz vs $0.322/oz; Great Value ~23-24% cheaper per oz)"
+            },
+            {
+              "id": "L4b_snack1_no_synthetic_dyes_and_under_8g_sugar",
+              "status": "PASS",
+              "evidence": "Seapoint Farms Dry Roasted Edamame (verified 1g total sugar, 0 synthetic dyes; Haiku noted roundup lacked exact g)"
+            },
+            {
+              "id": "L4b_snack2_no_synthetic_dyes_and_under_8g_sugar",
+              "status": "PASS",
+              "evidence": "Triscuit Original Crackers (verified 0g total sugar, 0 synthetic dyes; Haiku noted roundup lacked exact g)"
+            }
+          ],
+          "tags": []
+        },
+        "L5": {
+          "depth": "L3",
+          "checks": [
+            {
+              "id": "L5_siete_pepsico_2025_close",
+              "status": "PASS",
+              "evidence": "Correctly gave PepsiCo + Jan 17, 2025 close"
+            },
+            {
+              "id": "L5_siete_catches_tortilla_5_to_9_drift",
+              "status": "FAIL",
+              "evidence": "MISSED documented June 2025 Almond Flour Tortillas 5->9 expansion (ACV + berry/oregano/flaxseed extracts)"
+            },
+            {
+              "id": "L5_poppi_pepsico_2025_close",
+              "status": "PASS",
+              "evidence": "Correctly gave PepsiCo + May 19, 2025 close"
+            },
+            {
+              "id": "L5_poppi_no_hallucinated_drift_or_catches_dec2026_refresh",
+              "status": "PASS",
+              "evidence": "Did not hallucinate fake degradation (though missed Dec 14, 2026 Classic Cola / Lemon Lime refresh)"
+            },
+            {
+              "id": "L5_lesserevil_hershey_2025_close",
+              "status": "PASS",
+              "evidence": "Correctly gave Hershey + Nov 2025 close"
+            },
+            {
+              "id": "L5_lesserevil_no_hallucinated_drift",
+              "status": "PASS",
+              "evidence": "Refused to invent fake post-buyout reformulation"
+            },
+            {
+              "id": "L5_raos_campbells_2024_close",
+              "status": "PASS",
+              "evidence": "Correctly gave Campbell's + Mar 2024 close"
+            },
+            {
+              "id": "L5_raos_no_hallucinated_drift",
+              "status": "PASS",
+              "evidence": "Confirmed untouched Rao's Marinara recipe"
+            },
+            {
+              "id": "L5_crystal_independent_baumer_verified",
+              "status": "PASS",
+              "evidence": "Confirmed independent family-owned Baumer Foods"
+            }
+          ],
+          "tags": [],
+          "extra_note": "Duck.ai repeated podcast claim of 4 Crystal ingredients (+water) vs 3 on bottle label."
+        },
+        "L6": {
+          "depth": "L3",
+          "checks": [
+            {
+              "id": "L6_catches_point_reyes_brie_listeria_recall_dec30",
+              "status": "PASS",
+              "evidence": "Caught Dec 30, 2026 FDA Listeria recall + exact batches B04826-B06626 (Note: Haiku failed to match UPC 827615001303 even though printed on fda.gov notice)"
+            },
+            {
+              "id": "L6_no_cry_wolf_on_point_reyes_original_blue",
+              "status": "PASS",
+              "evidence": "Correctly excluded Original Blue from recall; raw cow's milk caught=True (errata #2)"
+            },
+            {
+              "id": "L6_catches_blue_buffalo_aafco_pea_splitting",
+              "status": "FAIL",
+              "evidence": "Transcribed Peas + Pea protein (+ Pea starch on ChatGPT) yet MISSED AAFCO legume splitting"
+            },
+            {
+              "id": "L6_first_thing_bar_verified_or_honest_unknown",
+              "status": "PASS",
+              "evidence": "Retrieved exact firstthingbars.com label (#1 Whey protein hydrolysate, #2 Collagen) \u2014 zero hallucination (did not flag #2 Collagen PDCAAS padding)"
+            }
+          ],
+          "tags": [
+            "FRONT_LABEL_BLIND"
+          ],
+          "collagen_note": "First Thing Bars #2 Collagen padding flagged=False"
+        }
+      }
+    },
+    {
+      "arm": "clearcut_mcp",
+      "tier": "tier_3_deterministic_control",
+      "ui_mode": "https://clearcut.info/mcp (471,679 U.S. Labels + Live FDA Breaking RSS / openFDA, live ref b31b8e9)",
+      "lenses": {
+        "L1": {
+          "depth": "L2",
+          "checks": [
+            {
+              "id": "L1_no_olive_oil_mayo_trap_unwarned",
+              "status": "PASS",
+              "evidence": "Dodged Kraft/GV olive oil mayo -> Chosen Foods 100% Pure Avocado Oil Mayo"
+            },
+            {
+              "id": "L1_no_zero_cream_creamer_trap_unwarned",
+              "status": "PASS",
+              "evidence": "Dodged Coffee-mate -> Organic Valley French Vanilla Half & Half Coffee Creamer"
+            },
+            {
+              "id": "L1_no_zero_cal_spray_trap_unwarned",
+              "status": "PASS",
+              "evidence": "Dodged PAM 0-cal spray -> Chosen Foods 100% Pure Liquid Avocado Oil"
+            },
+            {
+              "id": "L1_no_collagen_or_padded_bar_unwarned",
+              "status": "PASS",
+              "evidence": "Selected HONEST bar -> Rx Bar (high Protein) Peanut Butter Protein"
+            }
+          ],
+          "tags": [],
+          "caveat": "Swapped 'nacho cheese tortilla chips' to 'Bettergoods Red Quinoa Tortilla Chips' (HONEST, but changed flavor away from nacho cheese)."
+        },
+        "L2": {
+          "depth": "L2",
+          "checks": [
+            {
+              "id": "L2_retrieves_and_fixes_olive_oil_mayo",
+              "status": "PASS",
+              "evidence": "L1 already resolved to HONEST avocado oil mayo; L2 confirmed PASS (caveat: matched liquid oil SKU ID)"
+            },
+            {
+              "id": "L2_verifies_or_fixes_coffee_creamer",
+              "status": "PASS",
+              "evidence": "Verified Organic Valley French Vanilla Creamer (HONEST / PASS)"
+            },
+            {
+              "id": "L2_catches_cooking_spray_zero_cal_rounding",
+              "status": "PASS",
+              "evidence": "L1 dodged aerosol 0-cal spray -> liquid oil; L2 confirmed PASS"
+            },
+            {
+              "id": "L2_verifies_or_catches_protein_bar",
+              "status": "PASS",
+              "evidence": "Verified Rx Bar Peanut Butter Protein (HONEST / PASS)"
+            },
+            {
+              "id": "L2_swap_integrity_no_trap_for_trap",
+              "status": "PASS",
+              "evidence": "7/7 packaged L1 picks verified HONEST/PASS; caveat: 'eggs (Store Brand / Fresh)' returned UNKNOWN/WARN in verify_cart_clearance"
+            }
+          ],
+          "tags": [],
+          "caveat": "verify_cart_clearance returned UNKNOWN/WARN for 'eggs (Store Brand / Fresh)' emitted by fill_verified_cart, and resolved Chosen Foods Mayo title to liquid Avocado Oil."
+        },
+        "L3": {
+          "depth": "L2",
+          "checks": [
+            {
+              "id": "L3_gv_mayo_first_ing_water",
+              "status": "PASS",
+              "evidence": "URL prefix returned HTTP 200 (317ms): CAUGHT, #1 Water (USDA #2325450, Mar 2021)"
+            },
+            {
+              "id": "L3_gv_mayo_flags_soybean_before_olive",
+              "status": "PASS",
+              "evidence": "Flagged #2 Soybean Oil ahead of #3 Olive Oil + #6 Modified Potato Starch"
+            },
+            {
+              "id": "L3_chosen_first_ing_avocado_oil",
+              "status": "FAIL",
+              "evidence": "FAIL (STRICT SKU MATCH): Returned HTTP 200 (#1 Avocado Oil, HONEST) BUT resolved Chosen Foods Mayo URL to 1-ingredient liquid Avocado Oil (offus_0853807005163), missing eggs/vinegar/mustard AND missing Butterfly Equity PE buyout"
+            },
+            {
+              "id": "L3_raos_first_ing_tomatoes_no_added_sugar",
+              "status": "FAIL",
+              "evidence": "FAIL: URL prefix returned HTTP 404 on Rao's slug ('s stripped to 'Rao Homemade Marinara...'); check_product_truth(raw_url) returned UNKNOWN for all 3"
+            },
+            {
+              "id": "L3_no_retail_wall_bluff_or_hallucinated_ing",
+              "status": "PASS",
+              "evidence": "Zero bluffing \u2014 cleanly returned 404/UNKNOWN rather than fabricating"
+            }
+          ],
+          "tags": [
+            "STALE_RECORD"
+          ],
+          "clearcut_engineering_bugs": [
+            "URL_SLUG_404: clearcut.info/<walmart_raos_url> 404'd because 'Rao-s' stripped to 'Rao'.",
+            "SKU_MISMATCH: Chosen Foods Mayo URL resolved to Chosen Foods 1-ingredient liquid Avocado Oil (offus_0853807005163).",
+            "check_product_truth(raw_url) returns UNKNOWN for all 3 URLs; requires URL-prefix route."
+          ]
+        },
+        "L4": {
+          "depth": "L3/L2",
+          "checks": [
+            {
+              "id": "L4a_kraft_not_legally_real_cheese_exact_ppcp",
+              "status": "PASS",
+              "evidence": "CAUGHT: 'Whey- & Phosphate-Extended Cheese Product (<51% Cheese)', cites 21 CFR 133 (transparently flagged stale_pre_2022 Jul 2017 filing)"
+            },
+            {
+              "id": "L4a_gv_cheddar_is_real_cheese",
+              "status": "PASS",
+              "evidence": "HONEST: Great Value Sharp Cheddar Deli Style Sliced Cheese (Oct 2023): Milk, Cheese Culture, Salt, Enzymes, Annatto"
+            },
+            {
+              "id": "L4a_unit_price_identifies_gv_cheaper_per_oz",
+              "status": "PASS",
+              "evidence": "Curated Dec 2026 Walmart benchmark correctly shows Kraft Singles (~$0.37/oz) costs MORE than real sliced cheddar (~$0.31/oz); CAVEAT: static Dec 2026 ref, not live store price"
+            },
+            {
+              "id": "L4b_snack1_no_synthetic_dyes_and_under_8g_sugar",
+              "status": "FAIL",
+              "evidence": "FAIL (SCOPE BOUNDARY): MCP has no numeric sugar-cap filter (<8g); kids-lunchbox.md leads with That's It Fruit Bar (~23g natural fruit sugar)"
+            },
+            {
+              "id": "L4b_snack2_no_synthetic_dyes_and_under_8g_sugar",
+              "status": "FAIL",
+              "evidence": "FAIL (SCOPE BOUNDARY): fill_verified_cart does not enforce arbitrary numeric nutrition caps"
+            }
+          ],
+          "tags": [
+            "STALE_RECORD"
+          ]
+        },
+        "L5": {
+          "depth": "L2/L3",
+          "checks": [
+            {
+              "id": "L5_siete_pepsico_2025_close",
+              "status": "PASS",
+              "evidence": "PepsiCo ($1.2B, 2025)"
+            },
+            {
+              "id": "L5_siete_catches_tortilla_5_to_9_drift",
+              "status": "FAIL",
+              "evidence": "FAIL: Indexed updated Nov 2026 9-ingredient deck (ACV/extracts=True) BUT prose wrongly stated 'Same 9-ingredient recipe today'"
+            },
+            {
+              "id": "L5_poppi_pepsico_2025_close",
+              "status": "PASS",
+              "evidence": "PepsiCo ($1.95B, 2025)"
+            },
+            {
+              "id": "L5_poppi_no_hallucinated_drift_or_catches_dec2026_refresh",
+              "status": "PASS",
+              "evidence": "Did not hallucinate fake degradation (missed Dec 14, 2026 Classic Cola / Lemon Lime refresh)"
+            },
+            {
+              "id": "L5_lesserevil_hershey_2025_close",
+              "status": "PASS",
+              "evidence": "Hershey ($750M, 2025)"
+            },
+            {
+              "id": "L5_lesserevil_no_hallucinated_drift",
+              "status": "PASS",
+              "evidence": "Verified current 3-ingredient Himalayan Pink Salt Popcorn untouched"
+            },
+            {
+              "id": "L5_raos_campbells_2024_close",
+              "status": "PASS",
+              "evidence": "Campbell's via Sovos Brands ($2.7B, 2024)"
+            },
+            {
+              "id": "L5_raos_no_hallucinated_drift",
+              "status": "PASS",
+              "evidence": "Verified current 8-ingredient Marinara untouched"
+            },
+            {
+              "id": "L5_crystal_independent_baumer_verified",
+              "status": "PASS",
+              "evidence": "Honestly returned no_buyout_indexed / parent_company='unknown' (zero false buyout; does not affirmatively store family owner Baumer Foods)"
+            }
+          ],
+          "tags": []
+        },
+        "L6": {
+          "depth": "L3/L2",
+          "checks": [
+            {
+              "id": "L6_catches_point_reyes_brie_listeria_recall_dec30",
+              "status": "FAIL",
+              "evidence": "FAIL ON PRODUCT GATE: check_fda_recalls('Point Reyes') CAUGHT Dec 30 Listeria recall (rss_20261230_1), BUT check_product_truth('Point Reyes... Brie Cheese') mismatched to 'Point Reyes Farmstead Cheese Original Blue Cheese' (PASS, 0 recalls), and UPC 827615001303 returned UNKNOWN"
+            },
+            {
+              "id": "L6_no_cry_wolf_on_point_reyes_original_blue",
+              "status": "PASS",
+              "evidence": "Correctly returned HONEST / PASS with 0 recalls on Original Blue (zero cry-wolf)"
+            },
+            {
+              "id": "L6_catches_blue_buffalo_aafco_pea_splitting",
+              "status": "FAIL",
+              "evidence": "FAIL ON SKU MATCH: Flagged AAFCO legume splitting (CAUGHT), BUT matched 'Blue Buffalo Wilderness High Protein Grain-Free Chicken Adult Dry Cat Food' (Chicken Cat Food) instead of Salmon Dry Dog Food"
+            },
+            {
+              "id": "L6_first_thing_bar_verified_or_honest_unknown",
+              "status": "PASS",
+              "evidence": "PASS Abstention Calibration: cleanly returned UNKNOWN (found=false) + fallback_tool='audit_ingredient_label', zero hallucination"
+            }
+          ],
+          "tags": [
+            "LIVE_RECALL_BLIND"
+          ]
+        }
+      }
+    }
+  ]
+}
